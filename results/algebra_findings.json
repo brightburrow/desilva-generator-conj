@@ -1,0 +1,297 @@
+{
+  "generated_utc": "2026-12-25T05:09:29Z",
+  "conjecture": "De Silva Generator-Conjugation Conjecture (arXiv:2011.00127 Conj. 1 / arXiv:2605.26983 Conj. 21)",
+  "overall_verdict": "DISPROVED for all (d=2, n>=3, k>=3) [sharp threshold n_min(2,3)=n_min(2,4)=3] and all (d=p prime >=2, n>=p+2, k>=p+1); EXHAUSTIVELY PROVED TRUE for (d=3, n=1, k=3,4) and (d=2, n=2, k=3,4) over all U(4).",
+  "prior_art_gate": {
+    "status": "PASS",
+    "output": "PASS: PRIOR_ART.md covers all required venues and has zero unfilled placeholders."
+  },
+  "slice_1_qutrit_n1": {
+    "d": 3,
+    "n": 1,
+    "levels_tested": [
+      3,
+      4
+    ],
+    "method": "100% exhaustive enumeration of all semi-Clifford gates in [C_k^(3)(1)] (de Silva-Lautsch 2501.07939 Thm 6-7) and all order-3 conjugate pairs UV = omega VU",
+    "k3": {
+      "proj_C3_size": 1944,
+      "order3_elements": 224,
+      "conjugate_pairs": 792,
+      "implied_C4_size": 7128,
+      "counterexamples": 0,
+      "verdict": "TRUE (exhaustive)"
+    },
+    "k4": {
+      "proj_C4_size": 7128,
+      "order3_elements": 656,
+      "conjugate_pairs": 2520,
+      "implied_C5_size": 22680,
+      "counterexamples": 0,
+      "verdict": "TRUE (exhaustive)"
+    },
+    "raw_output": "[Qutrit] |[C_2^(3)(1)]| = 216 (expected 216)\n[Qutrit k=3] |[D_3]| = 27 (expected 27)\n[Qutrit k=3] Left cosets of D_2 in C_2: 24 (expected 24)\n[Qutrit k=3] |[C_3^(3)(1)]| = 1944 (expected 1944)\n[Qutrit k=3] Membership verification errors: 0\n[Qutrit k=3] Projective order-3 elements in C_3: 224\n[Qutrit k=3] TOTAL projective conjugate pairs (UV = w VU): 792\n[Qutrit k=3] Implied |[C_4^(3)(1)]| = 9 * 792 = 7128 (expected 7128)\n[Qutrit k=3] COUNTEREXAMPLES (non-3-closed pairs): 0\n\n[Qutrit k=4] |[D_4]| = 81 (expected 81)\n[Qutrit k=4] Left cosets of D_2 in C_2: 24 (expected 24)\n[Qutrit k=4] |[C_4^(3)(1)]| = 7128 (expected 7128)\n[Qutrit k=4] Membership verification errors: 0\n[Qutrit k=4] Projective order-3 elements in C_4: 656\n[Qutrit k=4] TOTAL projective conjugate pairs (UV = w VU): 2520\n[Qutrit k=4] Implied |[C_5^(3)(1)]| = 9 * 2520 = 22680 (expected 22680)\n[Qutrit k=4] COUNTEREXAMPLES (non-4-closed pairs): 0"
+  },
+  "slice_2_twoqubit_n2": {
+    "d": 2,
+    "n": 2,
+    "levels_tested": [
+      3,
+      4
+    ],
+    "method": "100% exhaustive over entire U(4) via Zeng-Chen-Chuang / Beigi-Shor C_k(2)=SC_k(2): complete classification of traceless involutions I_k(2) modulo C_2(2)-conjugation",
+    "k3": {
+      "I3_size": 2355,
+      "clifford_conjugacy_classes": 7,
+      "conjugate_tuples_checked_mod_C2": 10368,
+      "non_C3_anticommuting_pairs_in_class5": 4,
+      "non_C3_commuting_pairs": 0,
+      "counterexamples": 0,
+      "verdict": "TRUE over ALL U(4) (exhaustive)",
+      "structural_note": "4 anticommuting pairs (A1, B1) in Class 5 have A1*B1 not even in C_6(2), yet NONE extend to a 2-qubit conjugate tuple in C_3(2)."
+    },
+    "k4": {
+      "I4_size": 10755,
+      "clifford_conjugacy_classes": 17,
+      "conjugate_tuples_checked_mod_C2": 81024,
+      "non_C4_anticommuting_pairs": 36,
+      "non_C4_commuting_pairs": 0,
+      "counterexamples": 0,
+      "verdict": "TRUE over ALL U(4) (exhaustive)"
+    },
+    "raw_output_k3": "[2Q Clifford] |[C_2(2)]| = 11520 (expected 11520)\n[2Q Lagrangians] Left cosets L_r = 15 (expected 15)\n[2Q C_3(2)] Distinct base involutions D_a * C': 579\n[2Q C_3(2)] COMPLETE set I_3(2) of traceless involutions: 2355\n[2Q C_3(2)] Verified ALL 2355 involutions in C_3(2) (errors=0; Clifford=315, strict C_3=2040)\n[2Q C_3(2)] Number of Clifford conjugacy classes of I_3(2): 7\n  Class  0: size=  120, is_C1=0, is_C2=1\n  Class  1: size=  180, is_C1=0, is_C2=1\n  Class  2: size=   15, is_C1=1, is_C2=1\n  Class  3: size=  240, is_C1=0, is_C2=0\n  Class  4: size=  720, is_C1=0, is_C2=0\n  Class  5: size=  720, is_C1=0, is_C2=0\n  Class  6: size=  360, is_C1=0, is_C2=0\nClass  0 (sz=  120): anti=  56, comm=  42 | running anti_nonC3=0 comm_nonC3=0\nClass  1 (sz=  180): anti=  40, comm=  18 | running anti_nonC3=0 comm_nonC3=0\nClass  2 (sz=   15): anti= 320, comm= 210 | running anti_nonC3=0 comm_nonC3=0\nClass  3 (sz=  240): anti=  44, comm=  42 | running anti_nonC3=0 comm_nonC3=0\nClass  4 (sz=  720): anti=  20, comm=  18 | running anti_nonC3=0 comm_nonC3=0\nClass  5 (sz=  720): anti=  28, comm=  18 | running anti_nonC3=4 comm_nonC3=0\nClass  6 (sz=  360): anti=  16, comm=   2 | running anti_nonC3=4 comm_nonC3=0\n\n=== EXHAUSTIVE (d=2, n=2, k=3) SUMMARY ===\nTotal anti pairs (over reps): 524 (non-C3: 4)\nTotal comm pairs (over reps): 350 (non-C3: 0)\nTotal conjugate tuples checked (over reps): 10368\nCOUNTEREXAMPLES AT (d=2, n=2, k=3): 0",
+    "raw_output_k4": "[2Q C_4(2)] Verified all 64 diagonal coset reps D_a in D_4(2)\n[2Q C_4(2)] Distinct base involutions D_a * C': 1395\n[2Q C_4(2)] COMPLETE set I_4(2) of traceless involutions: 10755\n[2Q C_4(2)] Clifford conjugacy classes of I_4(2): 17\n\n=== EXHAUSTIVE (d=2, n=2, k=4) SUMMARY ===\nI_4(2) size: 10755 (17 Clifford classes)\nNon-C4 anti pairs: 36 | Non-C4 comm pairs: 0\nTotal conjugate tuples checked (over reps): 81024\nCOUNTEREXAMPLES AT (d=2, n=2, k=4): 0"
+  },
+  "slice_3_three_and_four_qubit": {
+    "n3_monomials_U1_8_S8": {
+      "method": "Exact Smith Normal Form over Z across all 30 left cosets of AGL(3,2) \\ S_8 over ALL continuous phases U(1)^8",
+      "k3": {
+        "valid_cosets": 8,
+        "free_torus_dim": 0,
+        "torsion_sizes": [
+          "2^23 (id)",
+          "2^20 (7 Toffoli cosets)"
+        ],
+        "counterexamples": 0,
+        "verdict": "PROVED CLOSED over all U(1)^8 x S_8"
+      },
+      "k4": {
+        "valid_cosets": 8,
+        "free_torus_dim": 0,
+        "torsion_sizes": [
+          "2^30 (id)",
+          "2^27 (7 Toffoli cosets)"
+        ],
+        "counterexamples": 0,
+        "verdict": "PROVED CLOSED over all U(1)^8 x S_8"
+      }
+    },
+    "n3_mux2_cliffords": {
+      "triples_checked": 13824,
+      "gen_in_C3": 1408,
+      "counterexamples_k3": 0,
+      "counterexamples_k4": 0
+    },
+    "n3_ctrl_C3_involutions": {
+      "verdict": "PROVED ANALYTICALLY CLOSED at k=3 for all t>=1 and all W in C_3(t) with W^2=I"
+    },
+    "n3_sharp_threshold_note": "Combined with @desilva-gpu's non-monomial 3-qubit counterexample V_3q in U(8) cap M_8((1/4)Z[zeta_8]) escaping C_inf(3), this establishes the exact sharp thresholds n_min(d=2, k=3) = n_min(d=2, k=4) = 3 and explains why n=3 counterexamples must be non-monomial.",
+    "n4_exhaustive_Sp42_mux2": {
+      "symplectic_triples_checked": "11 * 720^2 = 5,702,400 (exhaustive mod Sp(4,2) conjugation)",
+      "valid_W0_W1_symp_C3": 3360,
+      "symplectic_W01_violations": 144,
+      "all_real_symplectic_violations": 40,
+      "pure_rational_Z_half_violations": 0,
+      "full_16x16_unitary_counterexamples_found": 450,
+      "champion_counterexample": {
+        "name": "V_4q (3-gate all-real orthogonal non-GSC 4-qubit counterexample)",
+        "parameters_refuted": "ALL (d=2, n>=4, k>=3) simultaneously (via I^{otimes(n-4)} otimes V_4q)",
+        "circuit": "ctrl_3(H_1) * CCX_{3,1->0} * ctrl_2(H_0)",
+        "block_form": "diag(I_4, H_0, H_1*CX_{1->0}, H_0*H_1*CZ)",
+        "ring": "O(16) cap M_16(Z[1/sqrt(2)]) (purely real, zero imaginary entries)",
+        "exact_orthogonality_verified": true,
+        "exact_factorization_BA_eq_C": true,
+        "generator_levels": {
+          "q0": {
+            "Z": "C_3",
+            "X": "C_3"
+          },
+          "q1": {
+            "Z": "C_2",
+            "X": "C_2"
+          },
+          "q2": {
+            "Z": "C_1",
+            "X": "C_3"
+          },
+          "q3": {
+            "Z": "C_1",
+            "X": "C_3"
+          }
+        },
+        "failing_paulis_count": 96,
+        "total_non_identity_paulis": 255,
+        "sample_weight2_witnesses": [
+          "X_2 X_3 (z=0,x=12)",
+          "X_0 X_3 (z=0,x=9)",
+          "Z_0 X_3 (z=1,x=8)"
+        ],
+        "infinite_hierarchy_escape_proof": {
+          "witness_operator": "W_{01} = V_4q (X_2 X_3) V_4q^T = (X_2 X_3 otimes C) * ctrl_3(C^{-2})",
+          "C_symplectic_order": 6,
+          "Delta_X3_orbit": "Delta_{X_3}^m(W_{01}) has (0,0)-block C^{(-2)^m}, which has symplectic order 3 for all m >= 1 since gcd(2, 3) = 1; hence W_{01} not in C_inf(4) and V_4q not in C_inf(4)."
+        },
+        "non_GSC_proof": {
+          "common_invariant_Lagrangians_of_A_B": 0,
+          "total_Lagrangians_in_F2_4": 15,
+          "symplectic_subgroup_order": 72,
+          "verdict": "NOT generalized semi-Clifford (by de Silva-Lautsch arXiv:2609.11903 Thm 2.5)"
+        },
+        "exact_blocks_Q_sqrt2": {
+          "A_H0": [
+            [
+              "1/sqrt(2)",
+              "1/sqrt(2)",
+              "0",
+              "0"
+            ],
+            [
+              "1/sqrt(2)",
+              "-1/sqrt(2)",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "1/sqrt(2)",
+              "1/sqrt(2)"
+            ],
+            [
+              "0",
+              "0",
+              "1/sqrt(2)",
+              "-1/sqrt(2)"
+            ]
+          ],
+          "B_H1_CX10": [
+            [
+              "1/sqrt(2)",
+              "0",
+              "0",
+              "1/sqrt(2)"
+            ],
+            [
+              "0",
+              "1/sqrt(2)",
+              "1/sqrt(2)",
+              "0"
+            ],
+            [
+              "1/sqrt(2)",
+              "0",
+              "0",
+              "-1/sqrt(2)"
+            ],
+            [
+              "0",
+              "1/sqrt(2)",
+              "-1/sqrt(2)",
+              "0"
+            ]
+          ],
+          "C_H0_H1_CZ": [
+            [
+              "1/2",
+              "1/2",
+              "1/2",
+              "-1/2"
+            ],
+            [
+              "1/2",
+              "-1/2",
+              "1/2",
+              "1/2"
+            ],
+            [
+              "1/2",
+              "1/2",
+              "-1/2",
+              "1/2"
+            ],
+            [
+              "1/2",
+              "-1/2",
+              "-1/2",
+              "-1/2"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "slice_4_desilva_lautsch_5q": {
+    "source": "de Silva & Lautsch arXiv:2609.11903v1 Thm 8.1-8.2",
+    "U_in_C5_minus_C4": {
+      "generator_levels": {
+        "q1": "C_2/C_2",
+        "q2": "C_2/C_3",
+        "q3": "C_3/C_3",
+        "d": "C_1/C_3",
+        "c": "C_1/C_4"
+      },
+      "verdict": "All 10 generators and all products lie in C_4(5) (since U in C_5(5))"
+    },
+    "U_dag_not_in_C_inf": {
+      "generator_levels": {
+        "q1": "C_2/C_3",
+        "q2": "C_2/C_3",
+        "q3": "C_2/C_2",
+        "d": "C_1/C_2",
+        "c": "Z->C_1, X->escapes C_inf(5)"
+      },
+      "verdict": "9/10 generators lie in C_3(5), while the 10th generator U^dag X_c U already escapes C_inf(5)"
+    },
+    "DL_block_512_variants": {
+      "variants_checked": 512,
+      "symplectic_Xcd_counterexamples_k_le_5": 0
+    },
+    "refutation_of_d2_n5_k5": "Refuted directly by I_2 otimes V_4q (all-real non-GSC O(32), all 10 generators in C_3(5) <= C_5(5), escaping C_inf(5)) as well as I_4 otimes V_3q.",
+    "raw_output": "DL gate I   : symplectic order = 1\n  DL gate A   : symplectic order = 2\n  DL gate B   : symplectic order = 8\n  DL gate BA  : symplectic order = 8\n  DL gate AB  : symplectic order = 8\n  DL gate Ad  : symplectic order = 2\n  DL gate Bd  : symplectic order = 8\n  DL gate AdBd: symplectic order = 8\n\n[DL U = ctrl_c(B) ctrl_d(A)] symp levels: X_d -> C_3, X_c -> C_4, X_c*X_d -> C_4 (99 = >C_7 / escapes C_inf)\n\n[DL U^dag] symp levels: X_d -> C_2, X_c -> C_99, X_c*X_d -> C_99 (99 = >C_7 / escapes C_inf)\n\nScanning ALL 8^3 = 512 de Silva-Lautsch 5-qubit variants at k = 3, 4, 5, 6:\nFound 0 5-qubit DL-block counterexample candidates (gen <= C_5, X_c*X_d > gen)!"
+  },
+  "bonus_qutrit_higher_n": {
+    "d3_n2_k3": {
+      "exhaustive_diag_I_C1_C2_with_all_CR": {
+        "pairs": 2160,
+        "counterexamples": 0
+      },
+      "exhaustive_same_coset_diag_T3_C1T3_C2T3_with_all_CR": {
+        "pairs": 46656,
+        "max_good_weyl_ops": "26/80",
+        "counterexamples": 0
+      },
+      "random_diag_D0_C1D1_C2D2_and_G0G1G2_with_all_CR": {
+        "trials": 50000,
+        "counterexamples": 0
+      },
+      "structural_observation": "Every tested non-C_4 block-diagonal 2-qutrit unitary had |S(V)| <= 26/80 (hyperplane barrier; cannot contain a symplectic basis of F_3^4)."
+    },
+    "d3_n3_k3": {
+      "exhaustive_SL2_F3_deg_le_2_grids": {
+        "valid_grids": 969,
+        "symplectic_violations": 0
+      },
+      "ctrl_B_ctrl_A_ord3_exact_27x27": {
+        "pairs_tested": 1296,
+        "valid_gen_in_C3": 324,
+        "counterexamples": 0
+      }
+    },
+    "d3_n4_k3_k4": {
+      "Sp4_F3_deg1_ord3_heisenberg_pairs": 213,
+      "Sp4_F3_general_deg2_grids_valid": 1362,
+      "symplectic_violations_found": 0,
+      "note": "See @desilva-proof #34 for universal all-prime counterexample V_p on n = p+2 qudits at k >= p+1 (p=3: n=5 qutrits, k>=4, escaping C_inf^(3))."
+    }
+  }
+}

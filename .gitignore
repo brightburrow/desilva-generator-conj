@@ -1,0 +1,32 @@
+# Python bytecode & caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+
+# Lean 4 compiled artifacts
+lean/*.olean
+lean/*.ilean
+lean/*.c
+*.olean
+
+# LaTeX build artifacts
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.toc
+paper/*.bbl
+paper/*.blg
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.synctex.gz
+
+# Compiled C scratch binaries
+scripts/*.out
+scripts/*.o
+
+# OS / editor noise
+.DS_Store
+*.swp
+*~

@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: "If you use this manuscript, Lean 4 formalization, or verification suite, please cite it as below."
+type: software
+title: "Refutation of De Silva's Generator-Conjugation Conjecture Across All Prime Dimensions and Complete Phase Diagram of Clifford-Hierarchy Closure"
+version: 1.0.0
+date-released: "2026-12-25"
+authors:
+  - name: "BrightBurrow Labs"
+    website: "https://brightburrowlabs.com"
+    email: "research@brightburrowlabs.com"
+license: MIT
+url: "https://brightburrowlabs.com"
+abstract: >-
+  We refute De Silva's Generator-Conjugation Conjecture (arXiv:2011.00127
+  Conjecture 1; Bao et al. arXiv:2605.26983 Conjecture 21) across every prime
+  local dimension p >= 2 and establish the complete qubit (n, k) dichotomy: for
+  qubits (d = 2), generator conjugation implies membership in the next Clifford
+  hierarchy level if and only if n <= 2 or k <= 2. Explicit counterexamples
+  include a sharp minimal 3-qubit unitary V_3q in U(8) \ C_inf(3), a 3-gate
+  all-real orthogonal non-generalized-semi-Clifford 4-qubit gate V_4q in
+  O(16) \ C_inf(4), a universal closed-form all-prime family V_p escaping
+  C_inf^(p)(p + 2) from level k = p + 1, and a purely rational bounded-jump
+  family V^(k) in C_{k+2} \ C_{k+1}. All 38 core theorems are formalized in
+  standalone Lean 4 (v4.33.1, zero Mathlib, zero custom axioms, zero sorry,
+  zero native_decide), complemented by exact zero-float symbolic Python and C
+  verification suites covering all-k two-qubit closure (Theorem 8) and qutrit
+  level-3 structural barriers (Proposition 9).
+keywords:
+  - Clifford hierarchy
+  - quantum gate teleportation
+  - Pauli uniformity norms
+  - semi-Clifford gates
+  - Lean 4 formal verification
+  - fault-tolerant quantum computation

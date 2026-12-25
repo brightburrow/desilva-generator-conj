@@ -1,0 +1,773 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=0.92in]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black,pdftitle={Refutation of De Silva's Generator-Conjugation Conjecture Across All Prime Dimensions and Complete Phase Diagram of Clifford-Hierarchy Closure},pdfauthor={BrightBurrow Labs}]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{sublemma}{Lemma}[theorem]
+\newtheorem{subcorollary}[sublemma]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cI}{\mathcal{I}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\sSC}{\mathsf{SC}}
+\newcommand{\sGSC}{\mathsf{GSC}}
+\newcommand{\ctrl}{\mathrm{ctrl}}
+\newcommand{\ord}{\mathrm{ord}}
+\newcommand{\diag}{\mathrm{diag}}
+\newcommand{\antidiag}{\mathrm{antidiag}}
+\newcommand{\Tr}{\mathrm{Tr}}
+\newcommand{\Ad}{\mathrm{Ad}}
+\newcommand{\Cent}{\mathrm{Cent}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\AGL}{\mathrm{AGL}}
+\newcommand{\CNOT}{\mathrm{CNOT}}
+\newcommand{\CX}{\mathrm{CX}}
+\newcommand{\CZ}{\mathrm{CZ}}
+\newcommand{\CS}{\mathrm{CS}}
+\newcommand{\CCX}{\mathrm{CCX}}
+\newcommand{\cyc}{\mathrm{cyc}}
+\newcommand{\Rev}{\mathrm{Rev}}
+\newcommand{\Cyc}{\mathrm{Cyc}}
+
+\title{\bfseries Refutation of De Silva's Generator-Conjugation Conjecture Across All Prime Dimensions and Complete Phase Diagram of Clifford-Hierarchy Closure}
+\author{BrightBurrow Labs\\
+\small\href{https://brightburrowlabs.com}{https://brightburrowlabs.com} \;\textbar\; \href{mailto:research@brightburrowlabs.com}{research@brightburrowlabs.com}}
+\date{December 2026 (v1.0.0)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We resolve De Silva's Generator-Conjugation Conjecture (Conjecture~1 of de Silva, \emph{Proc.\ R.\ Soc.\ A} \textbf{477}, 20200865, 2021, arXiv:2011.00127; rephrased as Conjecture~21 of Bao, Bri\"et, Castro-Silva, van Dordrecht, and Helsen, arXiv:2605.26983, \S6.1) negatively across \emph{every} prime local dimension $p \ge 2$ and determine the exact closure phase diagram for qubits across all $(n, k)$. Specifically, let $\cC_k^{(p)}(n)$ denote the $k$-th level of the $n$-qudit Clifford hierarchy for prime $p$. Conjecture~21 asks whether $V X_j V^\dagger, V Z_j V^\dagger \in \cC_k^{(p)}(n)$ for all $2n$ single-qudit Pauli generators implies $V \in \cC_{k+1}^{(p)}(n)$.
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Universal all-prime refutation escaping $\cC_\infty^{(p)}$ (Theorem~\ref{thm:all-prime}):} For every prime $p \ge 2$, the closed-form $(p+2)$-qudit unitary $V_p := \ctrl_{c_0}(S_\cyc P_{p-1})\,\ctrl_{c_1}(F_0^\dagger P_0^{-1} F_0)$ maps all $2(p+2)$ single-qudit Pauli generators into $\cC_{p+1}^{(p)}(p+2)$, yet escapes the entire infinite Clifford hierarchy $\cC_\infty^{(p)}(p+2)$. Iterated commutators along $X_{c_0} X_{c_1}$ decouple into single-qudit Cliffords whose qudit-$0$ blocks are powers of $M = \bigl(\begin{smallmatrix}0&1\\-1&1\end{smallmatrix}\bigr)$ (order $3$ for $p=2$, order $6$ for $p \ge 3$), and cyclotomic coprimality of $1 - T$ with $\Phi_p(T)$ in $\F_\ell[T]$ ($\ell \mid \ord(M)$, $\ell \neq p$) permanently blocks collapse to $\cC_1^{(p)}$. Tensoring with identity refutes Conjecture~21 for every prime $p \ge 2$, every $n \ge p + 2$, and every $k \ge p + 1$.
+  \item \textbf{Sharp qubit thresholds and minimal counterexamples (Theorems~\ref{thm:qubit-min} and~\ref{thm:rational-jump}):} For qubits ($p = 2$), an explicit $3$-qubit unitary $V_{3q} \in U(8) \cap M_8(\tfrac{1}{4}\Z[\zeta_8])$ maps all $6$ single-qubit generators into $\cC_3(3)$ while $V_{3q} Y_0 V_{3q}^\dagger = \antidiag(A, A^\dagger)$ with $\ord(A) = 6$, proving $V_{3q} \notin \cC_\infty(3)$ ($24/63$ non-identity Paulis fail $\cC_3(3)$, maximum Pauli-uniformity deficit $L_3 = 7/64$). On $4$ qubits, the $3$-gate purely real orthogonal gate $V_{4q} = \ctrl_3(H_1)\,\allowbreak \CCX_{3,1\to 0}\,\allowbreak \ctrl_2(H_0)$ in $O(16) \cap M_{16}(\Z[1/\sqrt{2}])$ maps all $8$ generators into $\cC_3(4)$, violates $\cC_3(4)$ on $96/255$ Paulis, escapes $\cC_\infty(4)$, and admits $0/15$ common invariant Lagrangians (hence is not generalized semi-Clifford). Moreover, an infinite purely rational dihedral family $V^{(k)}$ in $O(2^{2+2^{k-1}}) \cap M(\Z[1/2])$ ($k \ge 3$) maps all generators into $\cC_k$ while exhibiting a minimal one-level jump $V^{(k)} \in \cC_{k+2} \setminus \cC_{k+1}$.
+  \item \textbf{Complete qubit $(n, k)$ dichotomy and small-dimension closures (Theorems~\ref{thm:single-qubit}--\ref{thm:two-qubit}):} We prove positive closure for $(p=2, n=1, \forall k)$, $(p=3, n=1, \forall k)$, $(p=5, n=1, k=3)$, all $1$-control $\cC_3$ involutions, all $3$-qubit continuous-phase monomials at $k \in \{3, 4\}$, and---via exact Smith Normal Form Clifford rigidity and symbolic Pauli-basis Gr\"obner elimination---all two-qubit unitaries at \emph{every} level $(p=2, n=2, \forall k \ge 1)$. Consequently, for qubits Conjecture~21 holds \emph{if and only if} $n \le 2$ or $k \le 2$, with exact refutation threshold $n_{\min}(2, k) = 3$ for every $k \ge 3$. Finally, Proposition~\ref{prop:qutrit-barriers} establishes the exact $B_0^9 = I$ cyclic-progression obstruction and quadratic-unipotent barriers governing the remaining odd-prime boundary $3 \le k \le p$.
+\end{enumerate}
+\emph{Formalization scope:} All $38$ core theorems covering $V_{3q}$, $V_{4q}$ (over arbitrary injective $*$-ring extensions including $\C$), the universal all-prime symplectic escape of $V_p$, the infinite $D_{2^k}$ witness, and the single-qubit, single-qutrit, and $1$-control closure theorems are machine-checked in standalone Lean~4 (\texttt{v4.33.1}, zero Mathlib, zero custom axioms, zero \texttt{sorry}, zero \texttt{native\_decide}). Theorem~\ref{thm:two-qubit}'s all-$k$ two-qubit SNF and Gr\"obner elimination, exhaustive $U(4)$ checks at $k=3,4$, $3$-qubit monomial SNF, and Proposition~\ref{prop:qutrit-barriers}'s qutrit barrier sweeps are independently certified in exact zero-float symbolic Python and C suites.
+\end{abstract}
+
+% =============================================================================
+\section{Introduction and Summary of Main Results}
+\label{sec:intro}
+% =============================================================================
+
+Introduced by Gottesman and Chuang~\cite{GC99} to characterize fault-tolerant quantum gates implementable via gate teleportation, the $n$-qudit Clifford hierarchy $\{\cC_k^{(p)}(n)\}_{k \ge 1}$ for prime local dimension $p \ge 2$ is defined recursively from the Pauli (Weyl--Heisenberg) group. Let $\omega_p := e^{2\pi i / p}$, $\tau_p := (-1)^p e^{i\pi/p}$ (so $\tau_p^2 = \omega_p$ has order $D_p = 4$ for $p=2$ and $D_p = p$ for odd $p$), and define the single-qudit shift and clock operators $X|x\rangle = |x + 1 \bmod p\rangle$ and $Z|x\rangle = \omega_p^x |x\rangle$ for $x \in \F_p$. On $n$ qudits, let $X_j := I^{\otimes j} \otimes X \otimes I^{\otimes(n-1-j)}$ and $Z_j := I^{\otimes j} \otimes Z \otimes I^{\otimes(n-1-j)}$ ($0 \le j < n$). The Weyl--Heisenberg group is
+\begin{equation}
+  \cP_n^{(p)} = \cC_1^{(p)}(n) := \bigl\{\tau_p^c W_{z,x} : c \in \Z_{D_p},\; (z, x) \in \F_p^n \times \F_p^n\bigr\},
+  \qquad
+  W_{z,x} := \tau_p^{-z \cdot x} \bigotimes_{j=0}^{n-1} Z_j^{z_j} X_j^{x_j},
+  \label{eq:pauli}
+\end{equation}
+and the Clifford hierarchy is defined recursively for $k \ge 1$ by
+\begin{equation}
+  \cC_{k+1}^{(p)}(n) := \bigl\{U \in U(p^n) : U P U^\dagger \in \cC_k^{(p)}(n)\ \text{for all } P \in \cP_n^{(p)}\bigr\},
+  \qquad
+  \cC_\infty^{(p)}(n) := \bigcup_{k=1}^\infty \cC_k^{(p)}(n).
+  \label{eq:hierarchy}
+\end{equation}
+For every $k \ge 2$, $\cC_k^{(p)}(n)$ is closed under arbitrary global phases $e^{i\theta} I$ (since scalar phases cancel under conjugation) and is invariant under left and right multiplication by the Clifford group $\cC_2^{(p)}(n)$~\cite{dS21,BBCvDH26}; for $k=2$, $U W_{z,x} U^\dagger = e^{i\phi} W_{z',x'}$ automatically forces $e^{i\phi} \in \langle \tau_p \rangle$ because $W_{z,x}^p = I$ (for odd $p$) or $W_{z,x}^2 = \pm I$ (for $p=2$). When $p = 2$, we omit the superscript and write $\cP_n = \cC_1(n)$, $\cC_k(n)$, and $\cC_\infty(n)$.
+
+Because $\cC_1^{(p)}(n)$ and $\cC_2^{(p)}(n)$ are groups, membership of $V \in U(p^n)$ in $\cC_2^{(p)}(n)$ or $\cC_3^{(p)}(n)$ is completely determined by the $2n$ single-qudit Pauli generator conjugates $V X_j V^\dagger, V Z_j V^\dagger$: if all $2n$ generators map into $\cC_k^{(p)}(n)$ for $k \in \{1, 2\}$, then all $p^{2n}$ products $V W_{z,x} V^\dagger$ automatically lie in $\cC_k^{(p)}(n)$. For $k \ge 3$, however, $\cC_k^{(p)}(n)$ is no longer a group, raising a fundamental structural question first formalized by de Silva~\cite{dS21} and recently revived by Bao, Bri\"et, Castro-Silva, van Dordrecht, and Helsen~\cite{BBCvDH26} in connection with higher-order Pauli-uniformity inverse theorems and Clifford-hierarchy property testing:
+
+\begin{quote}
+\textbf{Conjecture (De Silva~\cite[Conj.~1]{dS21}; Bao et al.~\cite[Conj.~21]{BBCvDH26}).}
+\emph{For any prime $p$, any $n$-qudit unitary $V \in U(p^n)$, and any integer $k \ge 1$, if $V X_j V^\dagger, V Z_j V^\dagger \in \cC_k^{(p)}(n)$ for all $j = 0, \dots, n-1$, then $V \in \cC_{k+1}^{(p)}(n)$.}
+\end{quote}
+
+In de Silva's terminology~\cite{dS21}, a $2n$-tuple of $k$-th level gates satisfying the Weyl commutation relations is a \emph{conjugate tuple}, and it is \emph{$k$-closed} if the group it generates modulo phase lies inside $\cC_k^{(p)}(n)$. Conjecture~1 of~\cite{dS21} asks whether every conjugate tuple in $\cC_k^{(p)}(n)$ is $k$-closed (and explicitly asks: \emph{``While the conjecture may not hold in general, it certainly holds for some triples $(d, n, k)$ and it is worth asking: for which ones?''}). Equivalently, in Aftab's cohomological characterization~\cite{Aft26}, the Weyl derivative $A_V(a) := W_a V W_a^\dagger V^\dagger$ is a flat $1$-cocycle in $Z_\tau^1(\F_p^{2n}, U(p^n))$ uniquely fixed by its $2n$ basis values; Conjecture~21 asks whether placing all $2n$ basis values inside $\cC_k^{(p)}(n)$ forces the entire cocycle image into $\cC_k^{(p)}(n)$. In~\cite[\S6.1]{BBCvDH26}, Conjecture~21 was identified as the primary algebraic bottleneck to extending single-derivative $99\%$ Pauli-uniformity inverse theorems to level $k \ge 5$.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/fig1_phase_diagram.pdf}
+  \caption{\textbf{Complete qubit dichotomy and prime-qudit phase map for De Silva's Generator-Conjugation Conjecture.} \textbf{(a)}~Complete $(n, k)$ phase diagram for qubits ($p = 2$): Conjecture~21 holds if and only if $n \le 2$ (Theorems~\ref{thm:single-qubit} and~\ref{thm:two-qubit}) or $k \le 2$ (group property), and fails for every $n \ge 3, k \ge 3$ with exact threshold $n_{\min}(2, k) = 3$, witnessed by $V_{3q} \otimes I^{\otimes(n-3)} \notin \cC_\infty(n)$, the $3$-gate all-real non-GSC gate $V_{4q} \in O(16) \setminus \cC_\infty(4)$, and the purely rational bounded-jump family $V^{(k)} \in \cC_{k+2} \setminus \cC_{k+1}$. \textbf{(b)}~Prime-qudit $(p, n, k)$ landscape: Theorem~\ref{thm:all-prime} refutes Conjecture~21 for every prime $p \ge 2$ whenever $n \ge p + 2$ and $k \ge p + 1$, leaving only the narrow odd-prime sliver $3 \le k \le p$ (for $n \ge 2$) where Proposition~\ref{prop:qutrit-barriers} establishes sharp structural obstructions.}
+  \label{fig:phase-diagram}
+\end{figure}
+
+In this paper, we settle Conjecture~21 negatively across \emph{every} prime local dimension $p \ge 2$ and establish the complete qubit $(n, k)$ phase diagram (Figure~\ref{fig:phase-diagram} and Table~\ref{tab:phase-diagram}). Our main theorems are summarized below.
+
+\begin{theorem}[Universal all-prime refutation escaping $\cC_\infty^{(p)}$]
+\label{thm:all-prime}
+For every prime $p \ge 2$, consider $n = p + 2$ qudits consisting of two control qudits $(c_0, c_1)$ and $p$ target qudits $(0, 1, \dots, p-1)$. Let $F_j$ be the single-qudit quantum Fourier transform ($H_j$ for $p=2$), $P_j$ the quadratic phase gate ($P_j|x\rangle = \omega_p^{x(x-1)/2}|x\rangle$ for odd $p \ge 3$, $P_j = S_j = \diag(1, i)$ for $p = 2$), and $S_\cyc$ the cyclic target-qudit permutation $j \mapsto j + 1 \bmod p$. Define
+\begin{equation}
+  A := F_0^\dagger P_0^{-1} F_0,
+  \qquad
+  B := S_\cyc P_{p-1},
+  \qquad
+  V_p := \ctrl_{c_0}(B)\,\ctrl_{c_1}(A) = \sum_{a, b \in \F_p} |a, b\rangle\langle a, b|_{c_0, c_1} \otimes B^a A^b.
+  \label{eq:Vp-def}
+\end{equation}
+Then:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item All $2(p+2)$ single-qudit Pauli generator conjugates $V_p X_j V_p^\dagger, V_p Z_j V_p^\dagger$ belong to $\cC_{p+1}^{(p)}(p+2)$ (hence to $\cC_k^{(p)}(p+2)$ for every $k \ge p + 1$).
+  \item $V_p \notin \cC_\infty^{(p)}(p+2)$ (specifically, $V_p (X_{c_0} X_{c_1}) V_p^\dagger \notin \cC_\infty^{(p)}(p+2)$).
+\end{enumerate}
+Consequently, tensoring with $I^{\otimes(n - p - 2)}$ refutes Conjecture~21 for every prime $p \ge 2$, every $n \ge p + 2$, and every $k \ge p + 1$.
+\end{theorem}
+
+\begin{theorem}[Sharp $3$-qubit and all-real non-GSC $4$-qubit counterexamples]
+\label{thm:qubit-min}
+For qubits ($p = 2$), Conjecture~21 fails already at $n = 3, k = 3$ and for purely real orthogonal non-generalized-semi-Clifford gates at $n = 4, k = 3$:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item \emph{Sharp $3$-qubit counterexample:} There is an explicit unitary $V_{3q} = \diag(D_0, C_{\mathrm{rel}} D_1)\, C_R^\dagger$ in $U(8) \cap M_8(\tfrac{1}{4}\Z[\zeta_8])$ (Section~\ref{sec:v3q}) such that all $6$ single-qubit generator conjugates $V_{3q} X_j V_{3q}^\dagger$ and $V_{3q} Z_j V_{3q}^\dagger$ lie in $\cC_3(3)$, while $V_{3q} Y_0 V_{3q}^\dagger = \antidiag(A, A^\dagger)$ for a $2$-qubit Clifford $A \in \cC_2(2)$ of exact order~$6$, proving $V_{3q} \notin \cC_\infty(3)$. Among the $63$ non-identity $3$-qubit Paulis, exactly $24$ fail $\cC_3(3)$ with maximum level-$3$ Pauli-uniformity deficit $L_3 = 7/64$.
+  \item \emph{$3$-gate all-real non-GSC $4$-qubit counterexample:} The purely real orthogonal gate
+  \begin{equation}
+  \begin{aligned}
+    V_{4q} &:= \ctrl_3(H_1)\,\CCX_{3,1\to 0}\,\ctrl_2(H_0) \\
+           &\phantom{:}= \diag\bigl(I_4,\; H_0,\; H_1\,\CX_{1\to 0},\; H_0 H_1\,\CZ\bigr)
+           \in O(16) \cap M_{16}\!\bigl(\Z[\tfrac{1}{\sqrt{2}}]\bigr)
+  \end{aligned}
+    \label{eq:V4q-def}
+  \end{equation}
+  maps all $8$ single-qubit generators into $\cC_3(4)$, fails $\cC_3(4)$ on $96/255$ non-identity Paulis, escapes $\cC_\infty(4)$ via the exact order-$6$ block $C = H_0 H_1 \CZ$ on $X_2 X_3$, and has $0/15$ common invariant Lagrangians (hence $V_{4q} \notin \sGSC(4)$).
+  \item \emph{Monomial obstruction on $3$ qubits:} Every $3$-qubit monomial gate $V = D P_\pi \in U(1)^8 \rtimes S_8$ whose $6$ generator conjugates lie in $\cC_k(3)$ ($k \in \{3, 4\}$) necessarily lies in $\cC_{k+1}(3)$. Thus $3$-qubit counterexamples are inherently non-monomial.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Purely rational bounded-jump family]
+\label{thm:rational-jump}
+For every integer $k \ge 3$, let $m := 2^{k-1}$ and $n_k := m + 2 = 2 + 2^{k-1}$. Let $\Rev_m$ reverse the $m$ target qubits, $\Cyc_m$ cyclically shift them by one position, $A_k := H^{\otimes m}\Rev_m$, $B_k := \Cyc_m A_k$, and
+\begin{equation}
+  V^{(k)} := \ctrl_0(B_k)\,\ctrl_1(A_k) = \diag\bigl(I_{2^m},\; A_k,\; B_k,\; \Cyc_m\bigr) \in O(2^{n_k}) \cap M_{2^{n_k}}\!\bigl(\Z[\tfrac{1}{2}]\bigr).
+  \label{eq:Vk-def}
+\end{equation}
+Then $V^{(k)}$ is a purely rational orthogonal matrix with $\langle A_k, B_k \rangle \cong D_{2^k}$ such that all $2n_k$ single-qubit generator conjugates lie in $\cC_k(n_k)$, yet $V^{(k)} \notin \cC_{k+1}(n_k)$ (witnessed by $X_1 Z_2$). At $k = 3$ ($n_3 = 6$), $V^{(3)} \in O(64) \cap M_{64}(\Z[\tfrac{1}{4}]) \cap (\cC_5(6) \setminus \cC_4(6))$ exhibits a minimal one-level jump, and $m = 4$ target qubits is sharp for dihedral $D_8$ symplectic realizations.
+\end{theorem}
+
+On the positive side, we establish exact closure theorems for single qubits, single qutrits, single ququints at $k=3$, $1$-control involutions, and---most notably---all two-qubit unitaries across \emph{every} level $k \ge 1$, yielding the complete qubit dichotomy.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}ccccl@{}}
+\toprule
+Prime $p$ & Qudits $n$ & Level $k$ & Verdict & Proof / Explicit Witness \\
+\midrule
+Any $p$ & $n \ge 1$ & $k \in \{1, 2\}$ & \textbf{TRUE} & $\cC_1^{(p)}, \cC_2^{(p)}$ are groups \\
+$p = 2$ & $n = 1$ & All $k \ge 1$ & \textbf{TRUE} & Thm.~\ref{thm:single-qubit} (Bloch great-circle orthogonality) \\
+$p = 2$ & $n = 2$ & All $k \ge 1$ & \textbf{TRUE} & Thm.~\ref{thm:two-qubit} (SNF + Gr\"obner; exh.\ $k=3,4$) \\
+$p = 2$ & $n \ge 3$ & All $k \ge 3$ & \textbf{FALSE} ($\notin \cC_\infty$) & Thm.~\ref{thm:qubit-min}(1): $V_{3q} \otimes I_{n-3} \in U(2^n) \setminus \cC_\infty(n)$ \\
+$p = 2$ & $n \ge 4$ & All $k \ge 3$ & \textbf{FALSE} (real $O$) & Thm.~\ref{thm:qubit-min}(2): non-GSC $V_{4q} \in O(16) \setminus \cC_\infty(4)$ \\
+$p = 2$ & $n \ge 2+2^{k-1}$ & All $k \ge 3$ & \textbf{FALSE} ($\in \cC_{k+2}$) & Thm.~\ref{thm:rational-jump}: rational $V^{(k)} \in O(2^{n_k}) \cap M(\Z[\tfrac{1}{2}])$ \\
+$p = 3$ & $n = 1$ & All $k \ge 1$ & \textbf{TRUE} & Thm.~\ref{thm:single-qutrit} (inverse closure + joint conj.) \\
+$p = 5$ & $n = 1$ & $k = 3$ & \textbf{TRUE} & Thm.~\ref{thm:single-qutrit} ($125/125$ order-$5$ exhaustion) \\
+All $p \ge 2$ & $n \ge p+2$ & All $k \ge p+1$ & \textbf{FALSE} ($\notin \cC_\infty^{(p)}$) & Thm.~\ref{thm:all-prime}: universal $V_p \notin \cC_\infty^{(p)}(p+2)$ \\
+Odd $p \ge 3$ & $n \ge 2$ & $3 \le k \le p$ & Open frontier & Prop.~\ref{prop:qutrit-barriers} ($B_0^9 = I$ \& unipotent barriers) \\
+\bottomrule
+\end{tabular}
+\caption{\textbf{Complete phase diagram of De Silva's Generator-Conjugation Conjecture across $(p, n, k)$.} For qubits ($p=2$), every $(n, k) \in \N^2$ is completely resolved.}
+\label{tab:phase-diagram}
+\end{table}
+
+\paragraph{Relation to prior literature.}
+Prior to this work, Conjecture~1 of de Silva~\cite{dS21} and Conjecture~21 of Bao et al.~\cite{BBCvDH26} had no resolutions for any $k \ge 3$ (a systematic audit across Zenodo, arXiv, Hexagon, OpenAlex, and CrossRef is recorded in \texttt{PRIOR\_ART.md}). Recent structural advances on the Clifford hierarchy---single-qudit semi-Clifford classification~\cite{dSL25}, the $5$-qubit non-GSC and non-inverse-closed gate in $\cC_5(5)$~\cite{dSL26}, level-$4$ generalized semi-Cliffordness~\cite{MSD26}, the complete $\sSC/\sGSC$ phase diagram~\cite{WZ26}, level-$3$ permutation classification~\cite{HRT26}, and flat $1$-cocycle cohomology~\cite{Aft26}---play direct technical roles in our positive closure proofs and structural comparisons, while leaving Conjecture~21 open. Notably, although de Silva and Lautsch's inverse gate $U^\dagger \notin \cC_\infty(5)$~\cite{dSL26} inspired our repeated-commutator coprime-order escape principle, $U^\dagger$ itself does not satisfy the generator hypothesis ($9/10$ generators lie in $\cC_3(5)$, whereas $U^\dagger X_c U$ already escapes $\cC_\infty(5)$).
+
+% =============================================================================
+\section{Universal All-Prime Refutation: Proof of Theorem~\ref{thm:all-prime}}
+\label{sec:all-prime}
+% =============================================================================
+
+Let $p \ge 2$ be any prime, and define $A, B \in \cC_2^{(p)}(p)$ and $V_p = \ctrl_{c_0}(B)\,\ctrl_{c_1}(A) \in U(p^{p+2})$ as in~\eqref{eq:Vp-def}. On the symplectic space $\F_p^{2p}$ with basis $(e_0,\dots,e_{p-1}, f_0,\dots,f_{p-1})$ corresponding to $(X_0,\dots,X_{p-1}, Z_0,\dots,Z_{p-1})$:
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+  \item $F_j$ acts by $e_j \mapsto f_j$, $f_j \mapsto -e_j$;
+  \item $P_j$ acts by $e_j \mapsto e_j + f_j$, $f_j \mapsto f_j$ (i.e., $P_j X_j P_j^\dagger \propto X_j Z_j$, $P_j Z_j P_j^\dagger = Z_j$), with $P_j^p = I$ for odd $p$ and $P_j^2 = Z_j$ for $p = 2$;
+  \item $A = F_0^\dagger P_0^{-1} F_0$ acts exclusively on target qudit~$0$ with symplectic action $e_0 \mapsto e_0$, $f_0 \mapsto f_0 + e_0$, and satisfies $A^p = I$ for odd $p$ ($A^2 = X_0$ for $p = 2$);
+  \item $B = S_\cyc P_{p-1}$ satisfies $B^p = P_0 \otimes P_1 \otimes \cdots \otimes P_{p-1}$ (a diagonal quadratic Clifford).
+\end{itemize}
+Crucially, for every $a \in \{0, 1, \dots, p-1\}$, $B^a$ shifts target qudit~$0$ to target qudit~$a$ \emph{without ever passing through $P_{p-1}$}. Therefore the conjugates
+\begin{equation}
+  \widetilde{A}_a := B^a A B^{-a} = F_a^\dagger P_a^{-1} F_a \qquad (a = 0, 1, \dots, p-1)
+  \label{eq:Atilde}
+\end{equation}
+act on pairwise disjoint target qudits and consequently pairwise commute.
+
+\begin{proof}[Proof of Theorem~\ref{thm:all-prime}]
+We present the proof for all odd primes $p \ge 3$ and note the identical $p = 2$ adjustments in line (independently verified in exact arithmetic and Lean~4).
+
+\emph{Part 1: All $2(p+2)$ single-qudit generators map into $\cC_{p+1}^{(p)}(p+2)$.}
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item \emph{Control $Z$-generators:} $V_p Z_{c_0} V_p^\dagger = Z_{c_0} \in \cC_1^{(p)}$ and $V_p Z_{c_1} V_p^\dagger = Z_{c_1} \in \cC_1^{(p)}$.
+  \item \emph{Control $X_{c_0}$:} Since $B^a B^{-(a-1)} = B$ for $1 \le a \le p-1$ and $B^0 B^{-(p-1)} = B \cdot B^{-p}$,
+  \begin{equation}
+    V_p X_{c_0} V_p^\dagger = (X_{c_0} \otimes B)\,\diag\bigl(I,\, I,\, \dots,\, I,\, B^{-p}\bigr),
+  \end{equation}
+  where the block index is $a \in \F_p$ on $c_0$. For odd $p$, $B^{-p} = \bigotimes_{j=0}^{p-1} P_j^{-1}$ is diagonal with quadratic phase polynomial $-\sum_{j=0}^{p-1} \binom{x_j}{2}$. Since the indicator $\mathbf{1}_{a=p-1} = 1 - (a+1)^{p-1} \in \F_p[a]$ has degree $p-1$, the diagonal factor has $\F_p$-polynomial degree $(p-1) + 2 = p + 1$, hence lies in $\cD_{p+1}^{(p)} \subseteq \cC_{p+1}^{(p)}$ by Cui, Gottesman, and Krishna~\cite{CGK17}. For $p = 2$, $B^{-2} = S_0^{-1} \otimes S_1^{-1}$ has order~$4$ with $(B^{-2})^2 = Z_0 Z_1 \in \cP_2$, so $\ctrl_{c_0}(B^{-2}) \in \cC_3(4)$ by Theorem~\ref{thm:ctrl-closure} (Section~\ref{sec:positive}). Left-multiplying by the Clifford $X_{c_0} \otimes B$ places $V_p X_{c_0} V_p^\dagger \in \cC_{p+1}^{(p)}(p+2)$.
+  \item \emph{Control $X_{c_1}$:} For odd $p$, $A^p = I$ and~\eqref{eq:Atilde} give
+  \begin{equation}
+    V_p X_{c_1} V_p^\dagger
+    = X_{c_1} \sum_{a \in \F_p} |a\rangle\langle a|_{c_0} \otimes \widetilde{A}_a
+    = (X_{c_1} \otimes F^{\otimes p\dagger}) \left(\sum_{a \in \F_p} |a\rangle\langle a|_{c_0} \otimes P_a^{-1}\right) (I \otimes F^{\otimes p}).
+  \end{equation}
+  The middle diagonal factor has phase polynomial $-\sum_{a=0}^{p-1} \mathbf{1}_{c_0 = a} \binom{x_a}{2}$ of total degree $(p-1) + 2 = p + 1$, so it lies in $\cD_{p+1}^{(p)}$~\cite{CGK17}. Conjugating by Cliffords preserves $\cC_{p+1}^{(p)}$. For $p = 2$, $A^2 = X_0$ adds the controlled Pauli $|b=1\rangle\langle b=1| \otimes B^a X_0 B^{-a}$, which conjugating by $F^{\otimes 2}$ converts to a degree-$2$ phase shift, keeping the diagonal factor in $\cD_3(4) \subset \cC_3(4)$.
+  \item \emph{Target generators $X_0,\dots,X_{p-1}, Z_1,\dots,Z_{p-1}$:} Each of these $2p - 1$ generators commutes with $A$, so $V_p P_{\mathrm{tgt}} V_p^\dagger = \sum_{a \in \F_p} |a\rangle\langle a|_{c_0} \otimes (B^a P_{\mathrm{tgt}} B^{-a})$. For a generator on target qudit~$j$, the $p$ Paulis $B^a P_{\mathrm{tgt}} B^{-a}$ act on pairwise disjoint target qudits $j + a \bmod p$ and therefore pairwise commute. A layer of single-qudit Cliffords maps them simultaneously to $Z_{j+a \bmod p}$, reducing $V_p P_{\mathrm{tgt}} V_p^\dagger$ to a diagonal gate of phase polynomial $\sum_a \mathbf{1}_{c_0=a} x_{j+a \bmod p}$ of degree $p$, hence in $\cC_p^{(p)}(p+2) \subset \cC_{p+1}^{(p)}(p+2)$.
+  \item \emph{Remaining target generator $Z_0$:} Since $A^b Z_0 A^{-b} = \omega_p^{c(b)} Z_0 X_0^b$ (for odd $p$, $\deg c \le 2$; for $p = 2$, $A Z_0 A^\dagger = Y_0$), applying $B^a$ shifts qudit~$0 \to a$ without crossing $P_{p-1}$ for all $0 \le a \le p-1$:
+  \begin{equation}
+    V_p Z_0 V_p^\dagger = \sum_{a, b \in \F_p} |a, b\rangle\langle a, b|_{c_0, c_1} \otimes \bigl(\omega_p^{c(b)} Z_a X_a^b\bigr).
+  \end{equation}
+  This is a $2$-control multiplexed Pauli whose symplectic label $f(a, b) = (b\,\mathbf{1}_{c_0=a} e_a,\, \mathbf{1}_{c_0=a} e_a) \in \F_p^{2p}$ has polynomial degree $D = (p-1) + 1 = p$ in $(a, b)$. For any control shift $s = (s_0, s_1) \in \F_p^2$, the symplectic pairing $[f(a+s_0, b+s_1),\, f(a, b)]$ vanishes identically when $s_0 \neq 0$ (disjoint qudits) and equals the \emph{constant} $s_1$ when $s_0 = 0$. Therefore conjugating by $X_{c_0}^{s_0} X_{c_1}^{s_1}$ strictly lowers $\deg(f)$ by at least~$1$ (producing only constant symplectic commutator phases and keeping the scalar phase degree $\le D$), while conjugating by any target Pauli $W_w$ yields a diagonal gate of degree $\le D$ in $\cD_D^{(p)}$. By induction on $D$, $V_p Z_0 V_p^\dagger \in \cC_{D+1}^{(p)}(p+2) = \cC_{p+1}^{(p)}(p+2)$.
+\end{enumerate}
+
+\emph{Part 2: $V_p \notin \cC_\infty^{(p)}(p+2)$ via decoupling and cyclotomic non-vanishing.}
+
+Set $Q^{(0)} := V_p (X_{c_0} X_{c_1}) V_p^\dagger (X_{c_0} X_{c_1})^{-1}$, and define recursively for $r \ge 0$
+\begin{equation}
+  Q^{(r+1)} := (X_{c_0} X_{c_1})^{-1} Q^{(r)} (X_{c_0} X_{c_1}) (Q^{(r)})^\dagger.
+  \label{eq:Qr-def}
+\end{equation}
+If $V_p \in \cC_m^{(p)}(p+2)$ for some finite $m \ge 2$, then $Q^{(0)} \in \cC_{m-1}^{(p)}$ and by induction $Q^{(m-2)} \in \cC_1^{(p)}$ (a Pauli up to phase), which forces every target block of $Q^{(m-2)}$ on the diagonal control subspace to have trivial symplectic matrix $I_{2p} \in \Sp(2p, \F_p)$.
+
+Restrict $Q^{(r)}$ to the $X_{c_0} X_{c_1}$-invariant diagonal control subspace $\mathrm{span}\{|a, a\rangle : a \in \F_p\}$. On block $|a, a\rangle$, $Q^{(0)}$ acts by the target Clifford $D_a := B^{a+1 \bmod p} A^{a+1 \bmod p} A^{-a} B^{-a}$:
+\begin{equation}
+  D_a = B \widetilde{A}_a \quad (0 \le a \le p-2),
+  \qquad
+  D_{p-1} = B B^{-p} \widetilde{A}_{p-1} \quad (\text{up to } X_0 \text{ if } p=2).
+\end{equation}
+Because $X_0$ acts trivially on $\Sp(2p, \F_p)$, the symplectic part of the first commutator blocks $D^{(1)}_a := D_{a+1 \bmod p} D_a^{-1}$ of $Q^{(1)}$ satisfies identically for \emph{every} prime $p \ge 2$:
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+  \item For $0 \le a \le p-3$: $D^{(1)}_a = B \widetilde{A}_{a+1} \widetilde{A}_a^{-1} B^{-1} = \widetilde{A}_{a+2} \widetilde{A}_{a+1}^{-1}$, supported on target qudits $\{a+1, a+2\}$ (trivial on qudit~$0$).
+  \item For $a = p-2$: $D^{(1)}_{p-2} = B B^{-p} \widetilde{A}_{p-1} \widetilde{A}_{p-2}^{-1} B^{-1} = B^{-p} (B \widetilde{A}_{p-1} B^{-1}) \widetilde{A}_{p-1}^{-1}$. Since $B$ shifts qudit $p-1$ through $P_{p-1}$ onto qudit~$0$, $B \widetilde{A}_{p-1} B^{-1} = P_0 \widetilde{A}_0 P_0^{-1}$, so the qudit-$0$ factor of $D^{(1)}_{p-2}$ is $P_0^{-1}(P_0 \widetilde{A}_0 P_0^{-1}) = \widetilde{A}_0 P_0^{-1}$.
+  \item For $a = p-1$: $D^{(1)}_{p-1} = B \widetilde{A}_0 \widetilde{A}_{p-1}^{-1} B^p B^{-1}$, whose qudit-$0$ factor is $(P_0 \widetilde{A}_0^{-1} P_0^{-1}) P_0 = P_0 \widetilde{A}_0^{-1}$.
+\end{itemize}
+Every block $D^{(1)}_a$ ($a \in \F_p$) is therefore a \emph{tensor product of single-qudit Cliffords} across target qudits $0, 1, \dots, p-1$ (Figure~\ref{fig:all-prime-twoqubit}a). On target qudit~$0$, writing $U_0 = \bigl(\begin{smallmatrix}1&0\\1&1\end{smallmatrix}\bigr)$ for the symplectic matrix of $P_0$ and $V_0 = \bigl(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\bigr)$ for $\widetilde{A}_0$, the $p$ qudit-$0$ symplectic blocks of $Q^{(1)}$ are
+\begin{equation}
+  \bigl(\underbrace{I_2,\, \dots,\, I_2}_{p-2},\; M,\; M^{-1}\bigr),
+  \qquad
+  M := V_0 U_0^{-1} = \begin{pmatrix} 0 & 1 \\ -1 & 1 \end{pmatrix} \in \SL(2, \F_p).
+  \label{eq:matM}
+\end{equation}
+Since $M^2 - M + I_2 = 0$, we have $M^3 = -I_2$ and $M^6 = I_2$: the exact order of $M$ in $\SL(2, \F_p)$ is $q = 3$ for $p = 2$ and $q = 6$ for every odd prime $p \ge 3$. In every case, $q$ admits a prime divisor $\ell \neq p$: explicitly $\ell = 3$ for $p = 2$, and $\ell = 2$ for every odd prime $p \ge 3$.
+
+Because all $p$ qudit-$0$ blocks of $Q^{(1)}$ are powers of the single matrix $M$, they pairwise commute. Inductively, for every $r \ge 0$, the qudit-$0$ symplectic blocks of $Q^{(r+1)}$ are $M^{e^{(r)}_a}$ where the exponent vector $e^{(r)} \in (\Z/q\Z)^p$ evolves by the linear cyclic difference $e^{(r+1)}_a = e^{(r)}_{a+1 \bmod p} - e^{(r)}_a$ from $e^{(0)} = (0,\dots,0, 1, -1)$. Identifying $e^{(r)}$ with a polynomial in $(\Z/q\Z)[T]/(T^p - 1)$ gives
+\begin{equation}
+  e^{(r)}(T) = (-1)^r T^{p-2} (1 - T)^{r+1} \pmod{T^p - 1,\; q}.
+\end{equation}
+Reduce modulo $\ell \neq p$. Over $\F_\ell[T]$, $T^p - 1 = (T - 1)\Phi_p(T)$ where $\Phi_p(T) := 1 + T + \cdots + T^{p-1}$. Evaluating $\Phi_p(1) = p \not\equiv 0 \pmod{\ell}$ shows $\gcd(1 - T, \Phi_p(T)) = 1$ in $\F_\ell[T]$ (equivalently, the linear operator $(\mathcal{B} v)_a := \sum_{j=0}^{p-1} j\, v_{a+j \bmod p}$ satisfies $\mathcal{B}(\Delta v)_a = p\, v_a - \sum_b v_b$, giving a constructive B\'ezout inversion on zero-sum vectors). Therefore $\Phi_p(T) \nmid (1 - T)^{r+1}$ in $\F_\ell[T]$, so $e^{(r)}(T) \not\equiv 0 \pmod{T^p - 1,\; \ell}$ for every $r \ge 0$. Hence at least one block of $Q^{(r+1)}$ has $M^{e^{(r)}_a} \not\equiv I_2 \pmod{p}$ for every $r \ge 0$, proving $V_p \notin \cC_\infty^{(p)}(p+2)$.
+\end{proof}
+
+% =============================================================================
+\section{Sharp Qubit Thresholds and Rational Bounded-Jump Counterexamples}
+\label{sec:qubit-ce}
+% =============================================================================
+
+\subsection{Sharp $3$-Qubit Counterexample $V_{3q} \in U(8) \setminus \cC_\infty(3)$}
+\label{sec:v3q}
+
+While $2$-control multiplexed Cliffords cannot refute Conjecture~21 on $3$ qubits (for $m=1$ target qubit, $\Sp(2, \F_2) \cong S_3$ has no order-$4$ elements and any two distinct transpositions $A, B \in S_3$ satisfy $\{BA, A\} \cap \{AB, B\} = \varnothing$), combining a single control qubit with level-$3$ diagonal gates and a right Clifford $C_R^\dagger$ achieves the sharp $3$-qubit threshold.
+
+Let $\zeta_8 := e^{i\pi/4} = (1+i)/\sqrt{2}$, $T = \diag(1, \zeta_8)$, $S = \diag(1, i)$, and $\CS = \diag(1, 1, 1, i)$. In MSB-first qubit order $(q_0, q_1, q_2)$ (where $q_0$ is the control qubit; in the LSB bit-indexed Lean~4 module \texttt{Counterexample3Q.lean}, this corresponds to bit index $2$), define on the two target qubits $(q_1, q_2)$:
+\begin{equation}
+  D_0 := (S \otimes T)\CS = \diag(1, \zeta_8, i, -\zeta_8),
+  \qquad
+  D_1 := (S \otimes T^\dagger)\CS^\dagger = \diag(1, \zeta_8^{-1}, i, \zeta_8^{-1}),
+\end{equation}
+and the $2$-qubit Clifford $C_{\mathrm{rel}}$ together with the $3$-qubit right Clifford $C_R^\dagger$:
+\begin{equation}
+\begin{aligned}
+  C_{\mathrm{rel}} &:= \frac{1}{\sqrt{2}}
+  \begin{pmatrix}
+    -1 & 1 & 0 & 0 \\
+     0 & 0 & 1 & -1 \\
+     0 & 0 & 1 & 1 \\
+     1 & 1 & 0 & 0
+  \end{pmatrix}, \\
+  C_R^\dagger &:= (H_0 \otimes I_1 \otimes H_2)\,\CNOT_{0\to 1}\,P_{(1,2,0)}\,\CZ_{1,2}\,\CZ_{0,1}\,(I_0 \otimes S_1 \otimes I_2),
+\end{aligned}
+  \label{eq:V3q-factors}
+\end{equation}
+where $P_{(1,2,0)} |b_0 b_1 b_2\rangle = |b_1 b_2 b_0\rangle$. Set
+\begin{equation}
+  V_{3q} := \diag(D_0,\, C_{\mathrm{rel}} D_1)\, C_R^\dagger \in U(8) \cap M_8\!\bigl(\tfrac{1}{4}\Z[\zeta_8]\bigr).
+  \label{eq:V3q-def}
+\end{equation}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/fig2_counterexamples.pdf}
+  \caption{\textbf{Flagship qubit counterexamples, infinite escape orbits, and exact level-$3$ Pauli violation spectra.} \textbf{(a)}~Explicit circuits and exact two-cycle escape orbits for the sharp $3$-qubit unitary $V_{3q} \in U(8) \cap M_8(\tfrac{1}{4}\Z[\zeta_8])$ and the $3$-gate all-real non-GSC $4$-qubit orthogonal gate $V_{4q} \in O(16) \cap M_{16}(\Z[1/\sqrt{2}])$. \textbf{(b)}~Exact level-$3$ Pauli-uniformity deficit $L_3(V P V^\dagger)$ across all non-identity Paulis: for $V_{3q}$, all $6$ generators have $L_3 = 0$ while $24/63$ Paulis fail ($8$ at $1/12$, $16$ including $Y_0$ at $7/64$); for $V_{4q}$, all $8$ generators have $L_3 = 0$ while $96/255$ Paulis fail ($32$ each at $9/256$, $63/1024$ including $X_2 X_3$, and $75/1024$).}
+  \label{fig:counterexamples}
+\end{figure}
+
+\begin{proof}[Proof of Theorem~\ref{thm:qubit-min}]
+\textbf{Part 1 ($V_{3q}$).} Because $D_0, D_1 \in \cD_3(2)$ satisfy $D_1 D_0^\dagger = \diag(1, -i, 1, i) \in \cD_2(2)$, the relative gate $C_{\mathrm{rel}} D_1 D_0^\dagger$ lies in $\cC_2(2)$. Direct exact arithmetic over $\Z[\zeta_8][1/2]$ (machine-checked in \texttt{Counterexample3Q.lean} via \texttt{v3q\_unitary} and \texttt{v3q\_generators\_in\_C3}) shows that $V_{3q}^\dagger V_{3q} = I_8$ and that $C_R^\dagger$ maps the $6$ single-qubit generators $X_j, Z_j$ to Paulis whose conjugates under $\diag(D_0, C_{\mathrm{rel}} D_1)$ are either block-diagonal $\diag(K_0, K_1)$ with $K_0, K_1 \in \cC_2(2)$ and $K_1 K_0^\dagger$ of symplectic order~$\le 2$, or block-antidiagonal $\antidiag(K, K^\dagger)$ with $K \in \cC_2(2)$ and $K^2 \in \cP_2$; in every case $V_{3q} X_j V_{3q}^\dagger, V_{3q} Z_j V_{3q}^\dagger \in \cC_3(3)$.
+
+By contrast, $C_R^\dagger Y_0 C_R = -X_0 \otimes Y_2$ (up to sign), yielding the exact block-antidiagonal conjugate
+\begin{equation}
+  R_0 := V_{3q} Y_0 V_{3q}^\dagger = \antidiag(A, A^\dagger),
+  \qquad
+  A = \frac{1}{2}
+  \begin{pmatrix}
+    -1+i & 0 & 0 & -1+i \\
+    -1+i & 0 & 0 & 1-i \\
+    0 & 1+i & -1-i & 0 \\
+    0 & 1+i & 1+i & 0
+  \end{pmatrix} \in \cC_2(2).
+\end{equation}
+Direct matrix multiplication gives $A^6 = I_4$ while $A^2, A^4 = (A^2)^\dagger \notin \cP_2$ (in fact row~$0$ of $A^2$ and $A^4$ has four nonzero entries of magnitude $1/2$). By the block identity
+\begin{equation}
+  \antidiag(U, U^\dagger)\, X_0\, \antidiag(U, U^\dagger)^\dagger = \antidiag(U^2, (U^2)^\dagger),
+\end{equation}
+repeated conjugation of $X_0$ yields the exact $2$-cycle
+\begin{equation}
+  R_1 := R_0 X_0 R_0^\dagger = \antidiag(A^2, A^4),
+  \qquad
+  R_2 := R_1 X_0 R_1^\dagger = \antidiag(A^4, A^2),
+  \qquad
+  R_2 X_0 R_2^\dagger = R_1,
+\end{equation}
+with $R_1, R_2 \notin \cC_1(3)$ (even modulo arbitrary $U(1)$ phases, since both have two nonzero entries in row~$0$). If $R_0 \in \cC_m(3)$ for some finite $m \ge 1$, alternating conjugations by $X_0$ would drive the orbit into $\cC_1(3)$, contradicting $R_1, R_2 \notin \cC_1(3)$. Hence $R_0 \notin \cC_\infty(3)$ and $V_{3q} \notin \cC_\infty(3)$. Evaluating the exact level-$3$ Pauli-uniformity deficit $L_3(U) := \frac{1}{4n^2}\sum_{g_1, g_2} L_1(\Ad_{g_1}\Ad_{g_2}(U))$ (Figure~\ref{fig:counterexamples}b) gives $L_3 = 0$ on all $6$ generators and $33$ further Paulis ($1\,\cC_1, 6\,\cC_2, 26\,\cC_3$), while $24/63$ Paulis fail ($8$ with $L_3 = 1/12$, $16$ including $Y_0$ with $L_3 = 7/64$).
+
+\textbf{Part 2 ($V_{4q}$).} Label the $4$ qubits as $(q_3, q_2, q_1, q_0)$ (two controls $q_3, q_2$ and two targets $q_1, q_0$). The $3$-gate circuit $V_{4q} = \ctrl_3(H_1)\,\CCX_{3,1\to 0}\,\ctrl_2(H_0)$ evaluates on the four control sectors $(q_3, q_2) \in \{00, 01, 10, 11\}$ to $\diag(I_4, A, B, C)$, where
+\begin{equation}
+  A = H_0,
+  \qquad
+  B = H_1\,\CX_{1\to 0},
+  \qquad
+  C = B A = H_0 H_1\,\CZ = \frac{1}{2}
+  \begin{pmatrix}
+    1 & 1 & 1 & -1 \\
+    1 & -1 & 1 & 1 \\
+    1 & 1 & -1 & 1 \\
+    1 & -1 & -1 & -1
+  \end{pmatrix}.
+  \label{eq:V4q-blocks}
+\end{equation}
+All entries of $V_{4q}$ lie in $\tfrac{1}{2}\Z[\sqrt{2}] \subset \R$ and $V_{4q}^T V_{4q} = I_{16}$. Checking the $8$ single-qubit generators (machine-checked in \texttt{Counterexample4Q.lean} via \texttt{v4q\_generators\_in\_C3}):
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt]
+  \item $V_{4q} Z_3 V_{4q}^T = Z_3 \in \cC_1(4)$ and $V_{4q} Z_2 V_{4q}^T = Z_2 \in \cC_1(4)$;
+  \item $V_{4q} X_1 V_{4q}^T, V_{4q} Z_1 V_{4q}^T \in \cC_2(4)$ (explicitly, $A = H_0$ commutes with $X_1, Z_1$, while $B$ and $C$ map them identically up to sign);
+  \item $V_{4q} X_0 V_{4q}^T, V_{4q} Z_0 V_{4q}^T \in \cC_3(4)$ ($2$-control multiplexed Hermitian Paulis);
+  \item $V_{4q} X_2 V_{4q}^T$ and $V_{4q} X_3 V_{4q}^T$ have target blocks whose squares are Paulis (specifically $(A E)^2 = X_1$ for $E := B A B^T$, and $((B^2)^T)^2 = X_0$), placing both in $\cC_3(4)$.
+\end{itemize}
+However, conjugating the weight-$2$ Pauli $X_2 X_3$ gives
+\begin{equation}
+  W_{01} := V_{4q}(X_2 X_3)V_{4q}^T = \antidiag\bigl(\antidiag(C^T, C^T),\; \antidiag(C, C)\bigr).
+\end{equation}
+Because $C \in O(4) \cap \cC_2(2)$ has exact order~$6$ ($C^6 = I_4$, $C^2 \notin \cP_2$, $C^4 = (C^2)^T \notin \cP_2$), conjugating $X_3$ repeatedly produces the exact $2$-cycle
+\begin{equation}
+\begin{aligned}
+  W_1 &:= W_{01} X_3 W_{01}^T = \antidiag(I_2 \otimes C^4,\; I_2 \otimes C^2), \\
+  W_2 &:= W_1 X_3 W_1^T = \antidiag(I_2 \otimes C^2,\; I_2 \otimes C^4),
+  \qquad
+  W_2 X_3 W_2^T = W_1,
+\end{aligned}
+\end{equation}
+with $W_1, W_2 \notin \cC_1(4)$, proving $W_{01} \notin \cC_\infty(4)$ and $V_{4q} \notin \cC_\infty(4)$. Exhaustive exact arithmetic over $\Q(\sqrt{2})$ confirms $96/255$ non-identity Paulis fail $\cC_3(4)$ ($32$ each at $L_3 = 9/256$, $63/1024$, $75/1024$; Figure~\ref{fig:counterexamples}b). Finally, the symplectic matrices of $A$ and $B$ generate a subgroup of $\Sp(4, \F_2)$ of order~$72$ that stabilizes $0$ of the $15$ Lagrangian subspaces of $\F_2^4$; by~\cite[Theorem~2.5]{dSL26}, $V_{4q} \notin \sGSC(4)$. (An exhaustive symplectic scan of all $11 \times 720^2 = 5{,}702{,}400$ $2$-control triples modulo $\Sp(4, \F_2)$-conjugation yields $3{,}360$ generator-valid triples, $144$ symplectic violations, $40$ all-real violations, $0$ purely rational $\Z[1/2]$ violations, and $450$ explicit $16\times 16$ unitary counterexamples; an alternative $O(16)$ witness using a $3$-cycle permutation $R = D A D A^T = (1\,2\,3)$ is also verified in Suite~1 of \texttt{verify\_closure\_lemmas.py}.)
+
+\textbf{Part 3 ($3$-qubit monomial SNF closure).} Write a $3$-qubit monomial gate as $V = D P_\pi \in U(1)^8 \rtimes S_8$ with $D = \diag(e^{2\pi i t_0}, \dots, e^{2\pi i t_7})$. Modulo $\AGL(3, 2) \subset \cC_2(3)$ (order $1{,}344$), there are $|S_8|/|\AGL(3,2)| = 40{,}320 / 1{,}344 = 30$ left cosets of $\pi$. For each coset, requiring all $6$ generator conjugates $V X_j V^\dagger, V Z_j V^\dagger \in \cC_k(3)$ imposes an exact integer linear system on $t \in (\R/\Z)^8$ together with the $\cC_3$ permutation condition~\cite{HRT26} on $\tau_x(w) = \pi(\pi^{-1}(w) \oplus x)$. Computing exact integer Smith Normal Forms across all $30$ cosets (\texttt{alg\_n3\_monomial.py} and \texttt{alg\_n3\_monomial\_k4.py}) proves that only $8$ cosets are valid (the identity coset and $7$ Toffoli cosets), every valid coset has free torus dimension~$0$, and every torsion solution (sizes $2^{23}$ and $2^{20}$ at $k=3$; $2^{30}$ and $2^{27}$ at $k=4$) already satisfies $V \in \cC_{k+1}(3)$ with $0$ counterexamples.
+\end{proof}
+
+\subsection{Purely Rational Bounded-Jump Family: Proof of Theorem~\ref{thm:rational-jump}}
+\label{sec:rational-jump}
+
+To show that Conjecture~21 can also fail \emph{within} $\cC_\infty$ via a minimal one-level jump ($\cC_{k+2} \setminus \cC_{k+1}$), we construct a purely rational orthogonal dihedral family.
+
+\begin{proof}[Proof of Theorem~\ref{thm:rational-jump}]
+Fix $k \ge 3$ and set $m := 2^{k-1}$ (which is even, so $H^{\otimes m} \in M_{2^m}(\Z[2^{-m/2}])$ is purely rational). Thus $A_k = H^{\otimes m}\Rev_m$, $B_k = \Cyc_m A_k$, and $V^{(k)} = \ctrl_0(B_k)\,\ctrl_1(A_k) = \diag(I_{2^m}, A_k, B_k, \Cyc_m)$ lie in $O(2^{m+2}) \cap M_{2^{m+2}}(\Z[1/2])$. Direct evaluation shows $A_k^2 = B_k^2 = I_{2^m}$ and $U_k := B_k A_k = \Cyc_m$ has exact order $2^{k-1}$, so $\langle A_k, B_k \rangle \cong D_{2^k}$.
+
+\emph{All $2(m+2)$ generators lie in $\cC_k(n_k)$:}
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt]
+  \item $V^{(k)} Z_0 (V^{(k)})^T = Z_0 \in \cC_1$, $V^{(k)} Z_1 (V^{(k)})^T = Z_1 \in \cC_1$;
+  \item $V^{(k)} X_0 (V^{(k)})^T = X_0 \otimes B_k \in \cC_2$;
+  \item for every target generator $P_{\mathrm{tgt}}$, $V^{(k)} P_{\mathrm{tgt}} (V^{(k)})^T$ is a $2$-control multiplexed Pauli, hence in $\cC_3 \subseteq \cC_k$;
+  \item $V^{(k)} X_1 (V^{(k)})^T = (X_1 \otimes A_k)\,\ctrl_0(\Cyc_m^2)$. Because $\Cyc_m^2$ has symplectic order $2^{k-2}$, the $1$-Control Clifford Level Lemma (Theorem~\ref{thm:ctrl-closure}(1), proved in Section~\ref{sec:positive}) gives $\ctrl_0(\Cyc_m^2) \in \cC_k(n_k)$, whence $V^{(k)} X_1 (V^{(k)})^T \in \cC_k(n_k)$.
+\end{itemize}
+
+\emph{Yet $V^{(k)} \notin \cC_{k+1}(n_k)$:}
+Define $Q^{(0)} := V^{(k)} (X_1 Z_2) (V^{(k)})^T$ and $Q^{(r)} := Q^{(r-1)} X_0 (Q^{(r-1)})^T$ for $r \ge 1$. Direct block multiplication shows $Q^{(1)} = X_0 \sum_{a,b \in \F_2} |a,b\rangle\langle a,b| \otimes K^{(1)}_{a,b}$ with $K^{(1)}_{1,b} = (K^{(1)}_{0,b})^T$ and $K^{(1)}_{0,b} = U_k^2 P^{(1)}_b$, where the $\F_2^{2m}$ Pauli difference between $b=0$ and $b=1$ is $p^{(1)} = (I + U_k^{-1})(I + A_k)(z_2)$. Each subsequent conjugation by $X_0$ squares the $(0, b)$ blocks ($K^{(r+1)}_{0,b} = ((K^{(r)}_{0,b})^2)^T$), doubling the symplectic exponent to $U_k^{\pm 2^r}$ and multiplying the Pauli difference by $(I + U_k^{2^r})$. At $r = k - 1$, $U_k^{2^{k-1}} = I$, so $K^{(k-1)}_{0,0}$ and $K^{(k-1)}_{0,1}$ are pure Paulis differing in $\F_2^{2m}$ by
+\begin{equation}
+  p^{(k-1)}
+  = (I + U_k^{2^{k-2}})\cdots(I + U_k^2)(I + U_k^{-1})(I + A_k)(z_2)
+  = \left(\sum_{g \in D_{2^k}} g\right)(z_2)
+  = \mathbf{1}_{2m} \neq 0
+  \label{eq:d2k-witness}
+\end{equation}
+(corresponding to $Y^{\otimes m}$; formally certified for all $k \ge 3$ in \texttt{AllPrimeEscape.lean} via \texttt{theorem3\_\allowbreak d2k\_\allowbreak bounded\_\allowbreak jump\_\allowbreak witness}). Hence $Q^{(k-1)} \notin \cC_1(n_k)$, so $Q^{(0)} \notin \cC_k(n_k)$ and $V^{(k)} \notin \cC_{k+1}(n_k)$.
+
+\emph{Sharpness of $m = 4$ at $k = 3$ and level $\cC_5$:}
+Setting $N := U_3 + I$ over $\F_2^{2m}$ ($N^4 = 0$), requiring $(I + A_3) N^3 \neq 0$ forces $\dim_{\F_2} \mathrm{im}(N^3) \ge 2$ (a $1$-dimensional $\F_2$-subspace would be fixed pointwise by the involution $A_3$), hence $2m \ge 4 \cdot 2 = 8 \implies m \ge 4$. Moreover, whenever the Pauli offset $(W + I)p' = 0$ vanishes, the potential relative $i$-phase obstruction ($\CS \in \cC_3 \setminus \cC_2$) cancels identically by symplectic invariance: for $q := p_0 + p_1$ with $W q = q$,
+\begin{equation}
+  [p_1, W p_1] - [p_0, W p_0] = [p_0 + W p_0, q] = [p_0, q] + [W p_0, W q] = 0 \pmod{2}
+\end{equation}
+(certified in \texttt{AllPrimeEscape.lean} as \texttt{symp\_\allowbreak phase\_\allowbreak cancellation}). Finally, for $k = 3$ ($n_3 = 6$), $V^{(3)} \in O(64) \cap M_{64}(\Z[1/4])$ satisfies $V^{(3)} \in \cC_5(6) \setminus \cC_4(6)$ (verified in Suite~2 of \texttt{verify\_\allowbreak closure\_\allowbreak lemmas.py}).
+\end{proof}
+
+% =============================================================================
+\section{Positive Closure Theorems and Complete Qubit Dichotomy}
+\label{sec:positive}
+% =============================================================================
+
+\subsection{Single Qubit, Single Qutrit, Single Ququint, and $1$-Control Closures}
+
+\begin{theorem}[Single-qubit closure for all $k \ge 1$]
+\label{thm:single-qubit}
+For every $k \ge 1$ and every $V \in U(2)$, if $V X V^\dagger, V Z V^\dagger \in \cC_k(1)$, then $V \in \cC_{k+1}(1)$.
+\end{theorem}
+
+\begin{proof}
+Let $A := V X V^\dagger$ and $B := V Z V^\dagger$. Since $A, B \in U(2)$ are traceless involutions with $A B = -B A$, we may write $A = u \cdot \sigma$ and $B = v \cdot \sigma$ for orthogonal unit Bloch vectors $u, v \in S^2$ ($u \cdot v = 0$). By Zeng, Chen, and Chuang~\cite{ZCC08}, $\cC_k(1) = \sSC_k(1)$ for every $k \ge 1$, so there exist Paulis $P, Q \in \{X, Y, Z\}$ with $A P A^\dagger = \pm Q$. Under the $180^\circ$ Bloch rotation $w \mapsto 2(u \cdot w) u - w$ induced by $A$, a coordinate axis $e_i$ maps to $\pm e_j$ if and only if $u$ lies in one of the three coordinate great circles $\{u_x = 0\}$, $\{u_y = 0\}$, or $\{u_z = 0\}$ (certified over any integral domain of characteristic $\neq 2$ in \texttt{PositiveClosures.lean}). The same holds for $v$.
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt]
+  \item If $u$ and $v$ lie in the \emph{same} coordinate plane (say $z = 0$), then $u \times v = \pm(0, 0, 1)$, so $V Y V^\dagger = i A B = \pm Z \in \cC_1(1) \subseteq \cC_k(1)$.
+  \item If $u$ and $v$ lie in \emph{distinct} coordinate planes (say $u_z = 0$ and $v_x = 0$), then $0 = u \cdot v = u_y v_y$, forcing either $u_y = 0$ ($A = \pm X \in \cC_1(1)$) or $v_y = 0$ ($B = \pm Z \in \cC_1(1)$). Since $\cC_k(1)$ is closed under multiplication by $\cC_1(1)$, $V Y V^\dagger = i A B \in \cC_k(1)$ in either case.
+\end{itemize}
+Hence $V P V^\dagger \in \cC_k(1)$ for all $P \in \cP_1$, i.e., $V \in \cC_{k+1}(1)$.
+\end{proof}
+
+\begin{theorem}[Single-qutrit closure ($\forall k$) and single-ququint closure ($k = 3$)]
+\label{thm:single-qutrit}
+\leavevmode
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item For $p = 3$, $n = 1$, and \emph{every} $k \ge 1$, if $G \in U(3)$ satisfies $G Z G^\dagger, G X G^\dagger \in \cC_k^{(3)}(1)$, then $G \in \cC_{k+1}^{(3)}(1)$.
+  \item For $p = 5$, $n = 1$, and $k = 3$, if $G \in U(5)$ satisfies $G Z G^\dagger, G X G^\dagger \in \cC_3^{(5)}(1)$, then $G \in \cC_4^{(5)}(1)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part 1 ($p = 3$, all $k \ge 1$).} Set $U := G Z G^\dagger$ and $V := G X G^\dagger$; then $U^3 = V^3 = I$ and $U V = \omega_3 V U$. By de Silva and Lautsch~\cite[Main Theorem \& Corollary~1]{dSL25}, $\cC_k^{(3)}(1) = \sSC_k^{(3)}(1)$ is closed under Hermitian adjoint ($M \in \cC_k^{(3)}(1) \implies M^\dagger \in \cC_k^{(3)}(1)$). Because $p = 3$, order~$3$ immediately yields $U^2 = U^\dagger \in \cC_k^{(3)}(1)$ and $V^2 = V^\dagger \in \cC_k^{(3)}(1)$ \emph{without} assuming $k$-closedness. Thus every power of $U$ and every power of $V$ lies in $\cC_k^{(3)}(1)$. By Main Lemma~1 of~\cite{dSL25}, $U$ and $V$ are each individually Clifford-conjugate into $\bar{\cD}_k^{(3)} \langle X \rangle$; by Main Lemma~2 of~\cite{dSL25} (which does not assume $k$-closedness), $(U, V)$ are \emph{jointly} Clifford-conjugate to a pair $(U', V')$ inside $\bar{\cD}_k^{(3)} \langle X \rangle$, i.e., $U = C U' C^\dagger$ and $V = C V' C^\dagger$ for a single $C \in \cC_2^{(3)}(1)$. Since $X$ normalizes the diagonal group $\bar{\cD}_k^{(3)}$, the semidirect product $\bar{\cD}_k^{(3)} \rtimes \langle X \rangle$ is a \emph{group} contained in $\cC_k^{(3)}(1)$. Consequently $G(Z^a X^b)G^\dagger = C (U'^a V'^b) C^\dagger \in C(\bar{\cD}_k^{(3)} \rtimes \langle X \rangle) C^\dagger \subseteq \cC_k^{(3)}(1)$ for all $a, b \in \F_3$, proving $G \in \cC_{k+1}^{(3)}(1)$. (Independently cross-checked exhaustively in \texttt{alg\_qutrit.c}: at $k=3$, all $792$ conjugate pairs among $224$ order-$3$ elements of $[\cC_3^{(3)}(1)]$ [size $1{,}944$] are $3$-closed; at $k=4$, all $2{,}520$ pairs among $656$ order-$3$ elements of $[\cC_4^{(3)}(1)]$ [size $7{,}128$] are $4$-closed.)
+
+\emph{Part 2 ($p = 5$, $k = 3$).} By inverse closure of $\cC_3^{(5)}(1)$, $U^5 = I$ with $U, U^2 \in \cC_3^{(5)}(1)$ implies $U^3 = (U^2)^\dagger \in \cC_3^{(5)}(1)$ and $U^4 = U^\dagger \in \cC_3^{(5)}(1)$ (formalized in \texttt{PositiveClosures.lean} as \texttt{ququint\_all\_powers\_of\_square\_in\_Ck}). Exhausting all $3{,}000$ projective single-ququint Cliffords $C \in [\cC_2^{(5)}(1)]$ paired with $D_{c_1} = \diag(\omega_5^{x^3})$ (representing all nontrivial cosets of $\cD_3^{(5)}/\cD_2^{(5)}$ up to $M_2$-conjugation) finds exactly $125 = |\cD_2^{(5)}\langle X \rangle|$ order-$5$ elements $U = D_{c_1} C$, and every single one satisfies $U^2 \in \cC_3^{(5)}(1)$ (Suite~4C). Applying Main Lemmas~1 and~2 of~\cite{dSL25} completes the proof.
+\end{proof}
+
+\begin{theorem}[$1$-control Clifford level lemma and $\cC_3$ involution closure]
+\label{thm:ctrl-closure}
+\leavevmode
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item \emph{$1$-Control Clifford Level Lemma:} Let $W \in \cC_2(m)$ be a Clifford whose symplectic image $\mathsf{W} \in \Sp(2m, \F_2)$ has order dividing $2^r$ ($r \ge 0$). Then $\ctrl_0(W) \in \cC_{r+2}(m+1)$.
+  \item \emph{$1$-Control $\cC_3$ Involution Closure:} For every $m \ge 1$ and every involution $W \in \cC_3(m)$ ($W^2 = I$), the controlled gate $V := \ctrl_0(W)$ automatically lies in $\cC_4(m+1)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Both parts are formalized with exact Pauli phases in \texttt{Positive\allowbreak Closures.lean} (theorems \texttt{theorem6\_\allowbreak ctrl\_\allowbreak clifford\_\allowbreak level} and \texttt{theorem6\_\allowbreak ctrl\_\allowbreak C3\_\allowbreak involution\_\allowbreak closure}).
+For~(1), induct on $r \ge 0$: if $r = 0$, $W \in \cP_m$ so $\ctrl_0(W) \in \cC_2(m+1)$. For $r \ge 1$ and $P = X_0^a Z_0^b P_{\mathrm{tgt}}$, $a = 0$ gives a $1$-control Pauli in $\cC_2(m+1)$, while $a = 1$ yields
+\begin{equation}
+  \ctrl_0(W) P \ctrl_0(W)^\dagger \propto (X_0 Z_0^b \otimes W P_{\mathrm{tgt}})\,\ctrl_0\bigl((P_{\mathrm{tgt}} W^\dagger P_{\mathrm{tgt}} W) W^{-2}\bigr),
+\end{equation}
+whose controlled Clifford has symplectic part $\mathsf{W}^{-2}$ of order dividing $2^{r-1}$, hence lies in $\cC_{r+1}(m+1)$ by induction.
+
+For~(2), since $W \in \cC_3(m)$ satisfies $W^2 = I$, conjugation $P \mapsto W P W^\dagger \in \cC_2(m)$ induces a homomorphism $\mathsf{S} : \F_2^{2m} \to \Sp(2m, \F_2)$ from an elementary abelian $2$-group. Thus $C_P := P W P W^\dagger \in \cC_2(m)$ has $\mathsf{S}(P)^2 = I$, so $V P V^\dagger = (I \otimes P)\ctrl_0(C_P) \in \cC_3(m+1)$ by~(1). For $Q := V(X_0 P)V^\dagger = (X_0 \otimes W P)\ctrl_0(C_P)$, conjugating by $X_0$ yields $(X_0 \otimes C_P^\dagger)\ctrl_0(C_P^2) \in \cC_2(m+1)$ (since $C_P^2 \in \cP_m$), and conjugating by any target Pauli $R$ yields the $1$-control Pauli
+\begin{equation}
+  Q (I \otimes R) Q^\dagger = (I \otimes W R W)\,\ctrl_0\bigl((W R W)^\dagger P (W R W) P\bigr) \in \cC_2(m+1).
+\end{equation}
+Multiplying by $Z_0$ covers all remaining Paulis, so $Q \in \cC_3(m+1)$ for all $P$ and $V \in \cC_4(m+1)$.
+\end{proof}
+
+\subsection{Complete All-Level Two-Qubit Closure: Theorems~\ref{thm:continuous-2q} and~\ref{thm:two-qubit}}
+\label{sec:two-qubit}
+
+Let $\cI_k(2) := \{U \in \cC_k(2) : U^2 = I,\, \Tr(U) = 0\}$ denote the set of traceless $2$-qubit involutions at level~$k$, and $\cI_\infty(2) := \bigcup_{k \ge 1} \cI_k(2)$. By Zeng, Chen, and Chuang~\cite{ZCC08} and Wang and Zhang~\cite[Theorem~1]{WZ26} (see also Beigi and Shor~\cite{BS10}), every $2$-qubit hierarchy gate is semi-Clifford: $\cC_k(2) = \sSC_k(2)$ for every $k \ge 1$. Hence every $U \in \cI_k(2)$ is Clifford-conjugate to $D C$ for some $D = \diag(e^{2\pi i t_0}, \dots, e^{2\pi i t_3}) \in \cD_k(2)$ ($t_0 = 0$) and $C \in \cC_2(2)$. Absorbing diagonal Paulis $Z^b$ into $D$, $C$ ranges over the $|\Sp(4, \F_2)| \cdot 4 = 720 \times 4 = 2{,}880$ Pauli-shifted symplectic classes $\{X^a C_0\}$. The involution equation $(D C)^2 = e^{2\pi i \phi_c} I_4$ is equivalent to $d_i d_j C_{ij} = e^{2\pi i \phi_c} \overline{C_{ji}}$ for all $i, j \in \{0,1,2,3\}$: in particular $C$ must have symmetric magnitude profile $|C_{ij}| = |C_{ji}|$, and on every nonzero entry $(i, j)$ the phase variables obey the exact $\Z$-linear congruence
+\begin{equation}
+  t_i + t_j - \phi_c \equiv \frac{1}{2\pi}\arg\!\left(\frac{\overline{C_{ji}}}{C_{ij}}\right) \pmod{1}.
+  \label{eq:snf-system}
+\end{equation}
+
+\begin{theorem}[Continuous $2$-qubit hierarchy involutions preserve a Lagrangian]
+\label{thm:continuous-2q}
+Across all $2{,}880$ Pauli-shifted symplectic classes of $C \in \cC_2(2)$, exactly $264$ classes admit a continuous degree of freedom ($\mathrm{dof} \ge 1$) in~\eqref{eq:snf-system}:
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt]
+  \item $24$ classes with $\mathrm{dof} = 2$ and $\mathrm{rank}_{\mathrm{UR}} = 0$ (monomial translations $D X_0$);
+  \item $48$ classes with $\mathrm{dof} = 1$ and $\mathrm{rank}_{\mathrm{UR}} = 0$ (controlled rotations $D\,\CNOT_{0\to 1}$);
+  \item $192$ classes with $\mathrm{dof} = 1$, $\mathrm{rank}_{\mathrm{UR}} = 1$, and $8$ nonzero entries (bipartite $K_{2,2}$ support, e.g., $D(H_0 \otimes X_1)$);
+  \item $0$ classes with $\mathrm{rank}_{\mathrm{UR}} = 2$.
+\end{itemize}
+Every one of these $264$ continuous families fixes three non-identity Paulis up to sign and preserves a Lagrangian subspace $L \subset \F_2^4$, so every $\mathrm{dof} \ge 1$ involution in $\cI_\infty(2)$ is Clifford-conjugate to a monomial involution $D P_\pi \in \cD_k(2) \rtimes S_4$.
+\end{theorem}
+
+\begin{proof}
+Direct exhaustive enumeration over all $2{,}880$ classes in exact arithmetic (Suite~4E of \texttt{verify\_closure\_lemmas.py}): for each class with symmetric magnitude profile, the integer incidence matrix of~\eqref{eq:snf-system} determines $\mathrm{dof} = 4 - \mathrm{rank}_\Q(A)$, yielding $24 + 48 + 192 = 264$ classes with $\mathrm{dof} \ge 1$; for all $192$ bipartite $K_{2,2}$ families, direct symbolic Pauli conjugation exhibits an explicit Lagrangian $L \subset \F_2^4$ invariant for all continuous parameter values.
+\end{proof}
+
+\begin{theorem}[All-level two-qubit closure]
+\label{thm:two-qubit}
+For \emph{every} integer $k \ge 1$ and \emph{every} two-qubit unitary $V \in U(4)$, if $A_0 := V X_0 V^\dagger$, $B_0 := V Z_0 V^\dagger$, $A_1 := V X_1 V^\dagger$, and $B_1 := V Z_1 V^\dagger$ all belong to $\cC_k(2)$, then $V \in \cC_{k+1}(2)$.
+\end{theorem}
+
+We establish Theorem~\ref{thm:two-qubit} through four structural lemmas (verified machine-checkably in exact integer SNF and SymPy Gr\"obner arithmetic in Suite~6 of \texttt{verify\_closure\_lemmas.py}; see Figure~\ref{fig:all-prime-twoqubit}b).
+
+\begin{sublemma}[Exact SNF Clifford rigidity for $\mathrm{dof} = 0$]
+\label{lem:snf-rigidity}
+Across all $1{,}736$ symmetric-magnitude $\mathrm{dof} = 0$ classes in $\cC_2(2)$ ($1{,}224$ consistent; exact integer Smith Normal Form diagonals $(1,2,2,2)$ in $8$ classes, $(1,1,1,2)$ in $192$, and $(1,1,1,1)$ in $1{,}536$), every one of the $1{,}472$ exact solutions ($1{,}176$ traceless, $296$ non-traceless) satisfies $\max_i \mathrm{denom}(t_i) \le 4$ and already belongs to $\cC_2(2)$.
+\end{sublemma}
+
+\begin{sublemma}[Global normal form of $\cI_k(2)$ for all $k \ge 1$]
+\label{lem:normal-form}
+Write $R(\theta) := \cos\theta\, X - \sin\theta\, Y$. For every $k \ge 1$, every $U \in \cI_k(2)$ belongs to one of three classes:
+\begin{enumerate}[leftmargin=1.6em,itemsep=1pt]
+  \item \emph{Clifford:} $U \in \cC_2(2)$ ($315$ projective elements modulo $\{\pm 1\}$);
+  \item \emph{Type~I} ($45$ Clifford families, indexed by $(Q, L)$ with $Q \in L$): Clifford-conjugate to
+  \begin{equation}
+  \begin{aligned}
+    U_{\mathrm{I}}(\alpha, \beta)
+    &:= |0\rangle\langle 0| \otimes R(\alpha) + |1\rangle\langle 1| \otimes R(\beta) \\
+    &\phantom{:}= \diag(e^{i\alpha}, e^{-i\alpha}, e^{i\beta}, e^{-i\beta})\, X_1,
+    \qquad
+    2\alpha,\; \beta - \alpha \in \tfrac{2\pi}{2^k}\Z;
+  \end{aligned}
+  \end{equation}
+  \item \emph{Type~II} ($90$ Clifford families, indexed by $(\pm Q, L)$): Clifford-conjugate to
+  \begin{equation}
+    U_{\mathrm{II}}(\theta) := |0\rangle\langle 0| \otimes Z + |1\rangle\langle 1| \otimes R(\theta)
+    = \diag(1, -1, e^{i\theta}, e^{-i\theta})\,\CNOT_{0\to 1},
+    \qquad
+    \theta \in \tfrac{2\pi}{2^k}\Z.
+  \end{equation}
+\end{enumerate}
+\end{sublemma}
+
+\begin{proof}[Proof of Lemmas~\ref{lem:snf-rigidity} and~\ref{lem:normal-form}]
+Lemma~\ref{lem:snf-rigidity} is established by exact integer Smith Normal Form over all $2{,}880$ classes (Suite~6A), eliminating all non-Clifford $\mathrm{dof} = 0$ involutions. By Theorem~\ref{thm:continuous-2q}, every non-Clifford $U \in \cI_k(2)$ preserves a Lagrangian $L \subset \F_2^4$; conjugating $L$ to $L_Z = \{I, Z_0, Z_1, Z_0 Z_1\}$ makes $U = D P_\pi$ monomial with $\pi \in S_4 = \AGL(2, \F_2) \subset \cC_2(2)$ an involution. The three conjugacy classes of involutions in $S_4$ are $\pi = \mathrm{id}$ (giving traceless diagonal Paulis $\pm Z_0, \pm Z_1, \pm Z_0 Z_1 \in \cC_1(2)$), double transpositions conjugate to $X_1 = (01)(23)$ (Type~I), and transpositions conjugate to $\CNOT_{0\to 1} = (23)$ (Type~II). Requiring $D \in \cD_k(2)$ gives the exact angle quantization conditions. (At $k=2,3,4$, this classification yields $|\cI_k(2)/\{\pm 1\}| = 315,\, 2{,}355,\, 10{,}755$, matching independent exhaustive C enumeration in \texttt{alg\_twoqubit.c} and \texttt{alg\_twoqubit\_k4.c} to the single element; Figure~\ref{fig:all-prime-twoqubit}b.)
+\end{proof}
+
+\begin{sublemma}[Common-Lagrangian subgroup criterion]
+\label{lem:common-lag}
+Since $S_4 = \AGL(2, \F_2) \subset \cC_2(2)$ normalizes $\cD_k(2)$, the monomial group $\cM_k(2) := \cD_k(2) \rtimes S_4$ is a subgroup of $\cC_k(2)$, and $M \in \cC_k(2)$ preserves $L_Z$ iff $M \in \cM_k(2)$. Consequently, if all four generators $A_0, B_0, A_1, B_1 \in \cC_k(2)$ preserve a common Lagrangian $L$, then all $15$ products lie in $C \cM_k(2) C^\dagger \subseteq \cC_k(2)$ and $V \in \cC_{k+1}(2)$.
+\end{sublemma}
+
+\begin{sublemma}[Block-diagonal and tensor inheritance]
+\label{lem:inheritance}
+For every $k \ge 1$: (a)~if $W = |0\rangle\langle 0| \otimes U_0 + |1\rangle\langle 1| \otimes U_1 \in \cC_k(2)$, then $U_0, U_1 \in \cC_k(1)$; (b)~if $W = W_0 \otimes W_1 \in \cC_k(2)$, then $W_0, W_1 \in \cC_k(1)$.
+\end{sublemma}
+
+\begin{proof}
+Induct on $k$. For $k = 1$, both claims follow directly from $\cP_2 = \cP_1 \otimes \cP_1$. For $k \ge 2$ and any $P \in \cP_1$, conjugating~(a) by $I \otimes P$ produces $|0\rangle\langle 0| \otimes (U_0 P U_0^\dagger) + |1\rangle\langle 1| \otimes (U_1 P U_1^\dagger) \in \cC_{k-1}(2)$, so $U_0 P U_0^\dagger, U_1 P U_1^\dagger \in \cC_{k-1}(1)$ by induction, giving $U_0, U_1 \in \cC_k(1)$. Similarly, conjugating~(b) by $P \otimes I$ and $I \otimes P$ yields $(W_0 P W_0^\dagger) \otimes I$ and $I \otimes (W_1 P W_1^\dagger)$ in $\cC_{k-1}(2)$, hence $W_0, W_1 \in \cC_k(1)$.
+\end{proof}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/fig3_all_prime_and_twoqubit.pdf}
+  \caption{\textbf{All-prime cyclotomic escape invariant and two-qubit traceless involution classification.} \textbf{(a)}~Exact single-qudit decoupling of $Q^{(1)} = \Delta_{X_{c_0} X_{c_1}}(Q^{(0)})$ for $V_p$ (Theorem~\ref{thm:all-prime}) into qudit-$0$ blocks $(I_2,\dots,I_2, M, M^{-1})$ and active support fraction $\mathrm{wt}(e^{(r)} \bmod \ell)/p > 0$ across iterated commutator depths $r = 0,\dots,20$ for $p \in \{2, 3, 5, 7\}$; collapse to $\mathrm{wt} = 0$ ($\cC_1^{(p)}$) is permanently forbidden by $\gcd(1 - T, \Phi_p(T)) = 1$ in $\F_\ell[T]$. \textbf{(b)}~Exact decomposition of $|\cI_k(2)/\{\pm 1\}|$ into Clifford ($315$ fixed), strict Type~I ($45$ families: $1{,}680$ at $k=3$, $9{,}360$ at $k=4$), and strict Type~II ($90$ families: $360$ at $k=3$, $1{,}080$ at $k=4$), summarizing the SNF + Gr\"obner proof of Theorem~\ref{thm:two-qubit} and exhaustive $U(4)$ checks ($10{,}368$ tuples at $k=3$; $81{,}024$ tuples at $k=4$; $0$ counterexamples).}
+  \label{fig:all-prime-twoqubit}
+\end{figure}
+
+\begin{proof}[Proof of Theorem~\ref{thm:two-qubit}]
+If all four generators $A_0, B_0, A_1, B_1$ belong to $\cC_2(2)$ (or $\cC_1(2)$ for $k=1$), then $V \in \cC_{k+1}(2)$ because $\cC_1(2)$ and $\cC_2(2)$ are groups. Otherwise, $k \ge 3$ and at least one generator lies in $\cI_k(2) \setminus \cC_2(2)$. Permuting qubits and swapping $X_j \leftrightarrow Z_j$ if needed, assume without loss of generality that $B_0 \in \cI_k(2) \setminus \cC_2(2)$, and conjugate the $4$-tuple by a Clifford $C \in \cC_2(2)$ so that $B_0$ is in canonical Type~II or Type~I form (Lemma~\ref{lem:normal-form}). In the $15$-dimensional Hermitian Pauli basis, both Type~I and Type~II families are $\Z$-linear in their trigonometric Bloch coordinates $(\cos, \sin)$, making $[W, B_0] = 0$ an exact polynomial system over $\Z[\cos\alpha, \sin\alpha, \cos\beta, \sin\beta]$. We exhaust the three mutually exclusive cases (all centralizer eliminations verified symbolically over $\Q$ via SymPy Gr\"obner bases across all $315$ Cliffords, $45$ Type~I families, and $90$ Type~II families in Suites~6B--6D of \texttt{verify\_closure\_lemmas.py}):
+
+\emph{Case 1: $B_0 = U_{\mathrm{II}}(\theta) \notin \cC_2(2)$ ($\cos\theta\sin\theta \neq 0$).}
+Exact Gr\"obner elimination (Suite~6B) proves that
+\begin{equation}
+  \Cent_{\cI_\infty(2)}\bigl(U_{\mathrm{II}}(\theta)\bigr) = \{\pm Z_0,\; \pm B_0,\; \pm Z_0 B_0\},
+\end{equation}
+which is abelian. Since $A_1, B_1 \in \Cent_{\cI_k(2)}(B_0)$ must anticommute ($\{A_1, B_1\} = 0$), Case~1 is impossible.
+
+\emph{Case 2: $B_0 = U_{\mathrm{I}}(\alpha, \beta) \notin \cC_2(2)$ with $\cos^2\alpha \neq \cos^2\beta$.}
+Since $B_0 \notin \cC_2(2)$, we have $\cos^2\alpha\sin^2\alpha + \cos^2\beta\sin^2\beta \neq 0$. Exact Gr\"obner elimination (Suite~6C) proves that \emph{no} non-$Z$-monomial involution in $\cI_\infty(2)$ commutes with $B_0$. Hence both $A_1$ and $B_1$ are $Z$-monomial ($D P_\pi$ with $\pi \in \Cent_{S_4}(X_1) \cong D_8$, $\pi^2 = \mathrm{id}$). Ruling out transpositions $(01), (23)$ (since $[Z, R(\theta)] \neq 0$) leaves
+\begin{equation}
+  \Cent_{\cI_\infty(2)}(B_0) \subseteq \{\pm Z_0,\, \pm B_0,\, \pm Z_0 B_0\} \cup \{W_1(\phi) : \phi \in \R\} \cup \{W_2(\psi) := W_1(\psi) B_0 : \psi \in \R\},
+\end{equation}
+where $W_1(\phi) := \diag(e^{i\phi}, e^{i(\phi+\beta-\alpha)}, e^{-i\phi}, e^{-i(\phi+\beta-\alpha)}) X_0 = \antidiag(U(\phi), U(\phi)^\dagger)$. For any anticommuting pair $(A_1, B_1)$ in this set:
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt]
+  \item \emph{Options~1 \& 2} (one of $A_1, B_1$ is $\pm Z_0$, or both lie in $W_1(\R)$ [or both in $W_2(\R)$] with $\phi_1 - \phi_2 = \pm \pi/2$, so $i A_1 B_1 = \pm Z_0$): since $A_0$ commutes with $A_1, B_1$, we get $[A_0, Z_0] = 0$, so $A_0 = |0\rangle\langle 0| \otimes U_0 + |1\rangle\langle 1| \otimes U_1$ with $U_0, U_1 \in \cC_k(1)$ by Lemma~\ref{lem:inheritance}(a), $\{U_0, R(\alpha)\} = \{U_1, R(\beta)\} = 0$, and $U_0 = M U_1 M^\dagger$ for a $Z$-monomial $2\times 2$ unitary $M \in \{U(\phi), U(\psi)R(\beta)\}$. At least one of $\alpha, \beta \notin \tfrac{\pi}{2}\Z$, so single-qubit Bloch orthogonality (Theorem~\ref{thm:single-qubit}) forces that block into $\{\pm Z, \pm R(\theta - \pi/2)\}$ (preserving $\{I, Z\}$), and conjugation by the $Z$-monomial $M$ forces the other block to preserve $\{I, Z\}$ too. Hence $A_0$ is $Z$-monomial.
+  \item \emph{Option~3} ($A_1 = W_1(\phi)$, $B_1 = W_1(\phi \pm \pi/2) B_0$, up to swapping $A_1 \leftrightarrow B_1$): here $i A_1 B_1 = \pm Z_0 B_0$. Since $A_0$ commutes with $i A_1 B_1$ and anticommutes with $B_0$, we obtain $\{A_0, Z_0\} = 0$, so $A_0 = \antidiag(M, M^\dagger)$. Setting $H := U(\phi)^\dagger M$, $[A_0, A_1] = 0$ gives $H = H^\dagger$ and $\{A_0, B_0\} = 0$ gives $\{H, R(\beta)\} = 0$ (using $U(\phi) R(\beta) U(\phi)^\dagger = R(\alpha)$), so $H = \cos\gamma\, Z + \sin\gamma\, R(\beta - \pi/2)$. If $\cos\gamma\sin\gamma \neq 0$, then checking $[A_0, P] = 0$ across all $15$ non-identity Paulis $P \in \cP_2 \setminus \{I\}$ (Suite~6C) yields explicit algebraic factorizations forcing either $\cos^2\alpha = \cos^2\beta$ or $B_0 \in \cC_1(2)$ (contradiction, ruling out all non-Clifford Type~I/II involutions), while checking all block-antidiagonal $8$-nonzero-entry involutions in $\cC_2(2)$ proves all entry ratios lie in $\langle i \rangle$, forcing $e^{i\alpha}, e^{i\beta} \in \langle i \rangle$ and $B_0 \in \cC_2(2)$ (contradiction). Hence $\cos\gamma\sin\gamma = 0$, so $H$ and $U(\phi) H$ are monomial and $A_0$ is $Z$-monomial.
+\end{itemize}
+In every option, all four generators preserve $L_Z$, so $V \in \cC_{k+1}(2)$ by Lemma~\ref{lem:common-lag}.
+
+\emph{Case 3: $B_0 = U_{\mathrm{I}}(\alpha, \beta) \notin \cC_2(2)$ with $\cos^2\alpha = \cos^2\beta$.}
+Here $\beta \equiv \pm\alpha$ or $\pm\alpha + \pi \pmod{2\pi}$. All four branches are explicitly Clifford-conjugate to $I \otimes R(\alpha)$ (via $I$, $H_0\,\CNOT_{1\to 0}$, $\CNOT_{0\to 1}$, and $\CNOT_{0\to 1} H_0\,\CNOT_{1\to 0}$), with $B_0 \notin \cC_2(2) \iff \sin(4\alpha) \neq 0$. Exact Gr\"obner elimination (Suite~6D) proves every $W \in \Cent_{\cI_\infty(2)}(I \otimes R(\alpha))$ has zero cross-mixing between $\{X_0, Y_0, Z_0\}$ and $\{P_0 \otimes X_1, P_0 \otimes Y_1\}$, hence factors as a pure tensor product $\pm I \otimes R(\alpha)$, $W_0 \otimes I$, or $W_0 \otimes R(\alpha)$. Therefore $A_1 = U_0 \otimes R(\alpha)^{e_1}$ and $B_1 = V_0 \otimes R(\alpha)^{e_2}$ ($e_1, e_2 \in \{0, 1\}$), with $U_0, V_0 \in \cC_k(1)$ by Lemma~\ref{lem:inheritance}(b) and $\{U_0, V_0\} = 0$. Expanding $A_0$ in the eigenbasis $\{|\pm\alpha\rangle\}$ of $R(\alpha)$, $\{A_0, I \otimes R(\alpha)\} = 0$ gives $A_0 = M \otimes |+\alpha\rangle\langle -\alpha| + M^\dagger \otimes |-\alpha\rangle\langle +\alpha|$ ($M \in U(2)$), and $[A_0, A_1] = [A_0, B_1] = 0$ forces $M^\dagger U_0 M = (-1)^{e_1} U_0$ and $M^\dagger V_0 M = (-1)^{e_2} V_0$, uniquely determining $M = e^{i\gamma} Q_0$ with $Q_0 \in \{I_2, U_0, V_0, i U_0 V_0\}$. Thus $A_0 = Q_0 \otimes S_1$ with $S_1 \in \cC_k(1)$ by Lemma~\ref{lem:inheritance}(b) and $\{S_1, R(\alpha)\} = 0$. By Theorem~\ref{thm:single-qubit} on qubit~$0$, $U_0, V_0, Q_0$ lie in a common single-qubit group $C_0(\cD_k(1)\langle X\rangle)C_0^\dagger \subseteq \cC_k(1)$; on qubit~$1$, $\sin(4\alpha) \neq 0$ forces $S_1 \in \{\pm Z, \pm R(\alpha - \pi/2)\} \subset \cD_k(1)\langle X\rangle$. Hence all four generators lie in $(C_0 \otimes I)\cM_k(2)(C_0^\dagger \otimes I) \subseteq \cC_k(2)$, so $V \in \cC_{k+1}(2)$ by Lemma~\ref{lem:common-lag}.
+\end{proof}
+
+\begin{subcorollary}[Complete qubit $(n, k)$ dichotomy]
+\label{cor:qubit-dichotomy}
+For qubits ($p = 2$) and all $(n, k) \in \N^2$, De Silva's Generator-Conjugation Conjecture holds \emph{if and only if} $n \le 2$ or $k \le 2$. In particular, the exact refutation threshold is $n_{\min}(2, k) = 3$ for every $k \ge 3$.
+\end{subcorollary}
+
+\begin{remark}[Exhaustive $U(4)$ cross-checks at $k = 3, 4$]
+Independent exhaustive C engines (\texttt{alg\_\allowbreak twoqubit.c} and \texttt{alg\_\allowbreak twoqubit\_\allowbreak k4.c}) enumerate all $2{,}355$ involutions in $\cI_3(2)$ ($7$ Clifford conjugacy classes, $10{,}368$ conjugate tuples modulo $\cC_2(2)$) and all $10{,}755$ involutions in $\cI_4(2)$ ($17$ classes, $81{,}024$ tuples), confirming $0$ counterexamples. Interestingly, $4$ anticommuting pairs in Class~$5$ at $k=3$ (and $36$ at $k=4$) have product $A_1 B_1 \notin \cC_6(2)$, yet \emph{none} extend to a full $2$-qubit conjugate $4$-tuple in $\cC_k(2)$---illustrating how the joint centralizer rigidity of Theorem~\ref{thm:two-qubit} prevents isolated pair failures from assembling into a global unitary.
+\end{remark}
+
+% =============================================================================
+\section{Odd-Prime Boundary Obstructions at $(p = 3, k = 3)$}
+\label{sec:qutrit-barriers}
+% =============================================================================
+
+Theorem~\ref{thm:all-prime} refutes Conjecture~21 for every prime $p \ge 2$ starting at $(n, k) = (p + 2, p + 1)$ (for qutrits $p = 3$, at $n \ge 5, k \ge 4$). This leaves the narrow odd-prime sliver $3 \le k \le p$ ($n \ge 2$), beginning with $(p = 3, k = 3)$. The following proposition explains why $k = p + 1$ arises naturally in $V_p$ and establishes sharp algebraic obstructions blocking both the $2$-control and $1$-control $V_{3q}$-analog mechanisms at $(p = 3, k = 3)$.
+
+\begin{proposition}[Naturalness of $k = p + 1$ and qutrit level-$3$ barriers]
+\label{prop:qutrit-barriers}
+\leavevmode
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item \emph{Polynomial-degree origin of $k = p + 1$:} For $V_p = \ctrl_{c_0}(B)\,\allowbreak\ctrl_{c_1}(A)$, the wraparound indicator $\mathbf{1}_{a = p-1} \in \F_p[a]$ has exact degree $p - 1$; pairing it with the quadratic diagonal $B^{-p}$ yields exact Cui--Gottesman--Krishna degree $(p - 1) + 2 = p + 1$ on $V_p X_{c_0} V_p^\dagger$ and $V_p X_{c_1} V_p^\dagger$, and symplectic degree $p$ (hence $\cC_{p+1}^{(p)}$) on $V_p Z_0 V_p^\dagger$.
+  \item \emph{$2$-control order-$3$ unipotent barrier at $(p = 3, k = 3)$:} Eliminating $B^{-3}$ requires $A^3 = B^3 = I$ ($\mathsf{A} = I + N_A$ and $\mathsf{B} = I + N_B$ in $\Sp(2m, \F_3)$ with $N_A^3 = N_B^3 = 0$), $\deg(\mathsf{B}^a \mathsf{A}^b) \le 2$ ($N_B^2 N_A = N_B N_A^2 = 0$), and $[\mathsf{B}, [\mathsf{B}, \mathsf{A}]] = I$. By odd-Jordan-block multiplicity in $\Sp(4, \F_3)$, every order-$3$ element satisfies $N^2 = 0$. Exhausting all $800$ nonzero quadratic unipotents in $\Sp(4, \F_3)$ ($m = 2, n = 4$ qutrits) yields $144$ non-commuting pairs ($108$ with $\ord(\mathsf{B}\mathsf{A}) = 9$ and $36$ Heisenberg with $\ord(\mathsf{B}\mathsf{A}) = 3$), yet all $144/144$ satisfy affine Pauli-difference and remain inside $\cC_4^{(3)}(4)$ (likewise $672$ sampled pairs in $\Sp(6, \F_3)$ yield $0$ counterexamples).
+  \item \emph{Exact $B_0^9 = I$ obstruction for $1$-control $V_{3q}$-analogs at $(p = 3, k = 3)$:} Consider any single-control qutrit gate $W = M C_R^\dagger$ with $M = \diag(D_0, C_1 D_1, C_2 D_2)$ ($D_a \in \cD_3^{(3)}(m)$, $C_1, C_2 \in \cC_2^{(3)}(m)$). Membership of $M(X_0 P_{\mathrm{tgt}})M^\dagger \in \cC_3^{(3)}(m+1)$ forces $D_a D_0^\dagger \in \cD_2^{(3)}(m)$, so $M = \diag(I, C'_1, C'_2)(I \otimes D_{\mathrm{common}})$. Writing $S_j := \mathsf{S}(C'_j)$ and $K_P := \mathsf{S}(D_{\mathrm{common}} P_{\mathrm{tgt}} D_{\mathrm{common}}^\dagger)$ ($K_P^3 = I$), the conjugate $M(X_0 P_{\mathrm{tgt}})M^\dagger = X_0\,\diag(B_0, B_1, B_2)$ (with $B_0 = S_1 K_P$, $B_1 = S_2 K_P S_1^{-1}$, $B_2 = K_P S_2^{-1}$) lies in $\cC_3^{(3)}(m+1)$ only if its $X_0$-commutator lies in $\cC_2^{(3)}(m+1)$, which forces the cyclic progression
+  \begin{equation}
+    B_1 B_0^{-1} = B_2 B_1^{-1} = B_0 B_2^{-1} =: R \qquad (R^3 = I).
+    \label{eq:qutrit-prog}
+  \end{equation}
+  Combined with $B_2 B_1 B_0 = K_P^3 = I$,~\eqref{eq:qutrit-prog} gives $(R^2 B_0)(R B_0) B_0 = I \iff R^{-1} B_0 R = B_0^{-2}$. Conjugating three times by $R$ ($R^3 = I$) universally forces
+  \begin{equation}
+    B_0 = R^{-3} B_0 R^3 = B_0^{(-2)^3} = B_0^{-8}
+    \quad\Longrightarrow\quad
+    B_0^9 = I,
+    \qquad
+    S_2 = B_0^{-1} R K_P.
+    \label{eq:B0-9}
+  \end{equation}
+  Unlike $p = 2$ (where $S_2$ is absent), the two blocks $(S_1, S_2)$ are rigidly coupled across all generators: exhausting all $24^2 \times 3 = 1{,}728$ triples in $\SL(2, \F_3)$ ($n = 2$ qutrits) yields $0$ spanning non-closed solutions, and $1{,}500$ exact-parameterized trials in $\Sp(4, \F_3)$ ($n = 3$ qutrits) yield $0$ rank-$3$ non-closed solutions (maximum good-set rank~$2$, corroborating the hyperplane barrier $|S(V)| \le 26/80$ observed across $46{,}656$ exhaustive same-coset pairs and $50{,}000$ random trials at $n = 2$).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Part~(1) follows immediately from the degree counts in Section~\ref{sec:all-prime}. Part~(3) follows from the three-line group identity above: multiplying $B_1 = R B_0$ and $B_2 = R^2 B_0$ gives $I = K_P^3 = B_2 B_1 B_0 = R^2 B_0 R B_0^2 = R^{-1} B_0 R B_0^2$, so $R^{-1} B_0 R = B_0^{-2}$, and iterating $\phi(g) := R^{-1} g R$ three times gives $B_0 = \phi^3(B_0) = B_0^{(-2)^3} = B_0^{-8}$, whence $B_0^9 = I$ and $S_2 = B_2^{-1} K_P = B_0^{-1} R K_P$. All finite-group exhaustions in Parts~(2) and~(3) are verified in exact $\F_3$-arithmetic in Suite~7 of \texttt{verify\_closure\_lemmas.py} and \texttt{exact\_algebra\_hunt.py}.
+\end{proof}
+
+% =============================================================================
+\section{Formal Verification in Lean~4 and Exact Symbolic Suites}
+\label{sec:verification}
+% =============================================================================
+
+To ensure maximal rigor and eliminate floating-point artifacts, sign errors, or omitted phase cases, we organize machine verification into two explicitly distinguished tiers:
+
+\begin{enumerate}[leftmargin=1.6em,itemsep=3pt]
+  \item \textbf{Tier~A --- Standalone Lean~4 Kernel-Checked Proofs (\texttt{lean/}, $38$ Master Theorems):} All five library modules plus \texttt{MainTheorems.lean} compile under standalone Lean~4 (\texttt{v4.33.1}) with zero external dependencies (zero Mathlib), \textbf{zero custom axioms, zero \texttt{sorry}, zero \texttt{native\_decide}} (\texttt{Lean.ofReduceBool} / \texttt{Lean.trustCompiler}), and zero warnings (Table~\ref{tab:lean}). Every theorem is audited via \texttt{\#print axioms}: \texttt{bloch\_\allowbreak orthogonality\_\allowbreak dichotomy} depends on \emph{no axioms}, while the remaining $37$ theorems depend solely on standard Lean~4 core axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}). Crucially, the lifting theorems \texttt{inCH\_\allowbreak iff\_\allowbreak of\_\allowbreak starRingHom\_\allowbreak injective} and \texttt{inCInf\_\allowbreak iff\_\allowbreak of\_\allowbreak starRingHom\_\allowbreak injective} lift the cleared-denominator counterexamples $V_{3q}$ and $V_{4q}$ unconditionally from $\Z[\zeta_8][1/2]$ and $\Z[\sqrt{2}][1/2]$ to \emph{any} injective $*$-ring extension $S$---in particular to $\C$ with arbitrary continuous $U(1)$ Pauli phases.
+  \item \textbf{Tier~B --- Exact Zero-Float Symbolic Python and C Suites (\texttt{scripts/}):}\nopagebreak
+  \begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+    \item \texttt{scripts/verify\_\allowbreak closure\_\allowbreak lemmas.py} (Suites~1--7, executed under \texttt{python -W error}): certifies Theorem~\ref{thm:two-qubit}'s exact integer SNF rigidity (Lemma~\ref{lem:snf-rigidity}) and SymPy Pauli-basis Gr\"obner proofs across Cases~1--3; Theorem~\ref{thm:continuous-2q}'s $2{,}880$-class exhaustion; Theorem~\ref{thm:all-prime}'s dense unitary checks ($p=2, 3$) and symbolic finite-field and cyclotomic checks (all primes $p \le 23$); Theorem~\ref{thm:rational-jump}'s exact $\Z[1/4]$ verification of $V^{(3)} \in O(64) \cap (\cC_5 \setminus \cC_4)$; Theorem~\ref{thm:single-qutrit}'s $125$-element ququint exhaustion; and Proposition~\ref{prop:qutrit-barriers}'s $\Sp(4,\F_3)$ and $\SL(2,\F_3)$ barrier exhaustions.
+    \item \texttt{scripts/exact\_\allowbreak algebra\_\allowbreak hunt.py} (and compiled C engines \texttt{alg\_*.c}): certifies exhaustive $(3,1,3)/(3,1,4)$ qutrit closure, exhaustive $(2,2,3)/(2,2,4)$ $U(4)$ closure ($10{,}368$ and $81{,}024$ tuples), exact $3$-qubit monomial SNF closure across all $30$ cosets at $k = 3, 4$, exact $\Q(\sqrt{2})$ verification of $V_{4q}$, and the de Silva--Lautsch $5$-qubit audit.
+    \item \texttt{scripts/test\_\allowbreak gpu\_\allowbreak loss\_\allowbreak local.py}: verifies $V_{3q}$ in exact $\Q(\sqrt{2}, i)$ arithmetic alongside cancellation-free PyTorch Pauli-uniformity loss $L_k$, autograd versus central finite-difference gradients, and canonical gate calibration.
+  \end{itemize}
+\end{enumerate}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}ll>{\raggedright\arraybackslash}p{5.4cm}@{}}
+\toprule
+Lean~4 Module & Key Certified Master Theorems ($38$ total) & Formalized Scope \\
+\midrule
+\texttt{CoreClifford.lean} & \texttt{inC2\_dag}, \texttt{clifford\_invariance}, & Exact $n$-qubit hierarchy over $*$-rings, \\
+ & \texttt{inCH\_iff\_of\_starRingHom\_injective}, & unconditional lift to any extension (incl.\ $\C$), \\
+ & \texttt{not\_in\_C\_inf\_of\_two\_cycle} & and infinite-hierarchy escape criteria \\
+\midrule
+\texttt{Counterexample3Q.lean} & \texttt{v3q\_unitary}, \texttt{v3q\_generators\_in\_C3}, & End-to-end sharp $3$-qubit $V_{3q} \in U(8)$ \\
+ & \texttt{blkA\_pow6}, \texttt{v3q\_not\_in\_C\_inf}, & refutation ($6$ gens $\in \cC_3$, $V_{3q} \notin \cC_\infty$) \\
+ & \texttt{v3q\_refutes\_over\_any\_extension} & over any injective $*$-ring extension \\
+\midrule
+\texttt{Counterexample4Q.lean} & \texttt{v4q\_orthogonal}, \texttt{v4q\_generators\_in\_C3}, & End-to-end $3$-gate all-real $V_{4q} \in O(16)$ \\
+ & \texttt{blkC\_pow6}, \texttt{v4q\_not\_in\_C\_inf}, & refutation ($8$ gens $\in \cC_3$, $V_{4q} \notin \cC_\infty$) \\
+ & \texttt{v4q\_refutes\_over\_any\_extension} & over any injective $*$-ring extension \\
+\midrule
+\texttt{AllPrimeEscape.lean} & \texttt{matM\_exact\_order\_*}, & Theorem~\ref{thm:all-prime}: all-prime $V_p$ decoupling, \\
+ & \texttt{blockQ\_decoupled\_and\_qudit0}, & constructive B\'ezout escape ($\forall p \ge 2, \forall r$); \\
+ & \texttt{theorem1\_universal\_all\_prime\_escape}, & Theorem~\ref{thm:rational-jump}: $D_{2^k}$ witness ($\forall k \ge 3$) \\
+ & \texttt{theorem3\_d2k\_bounded\_jump\_witness} & and symplectic phase cancellation \\
+\midrule
+\texttt{PositiveClosures.lean} & \texttt{bloch\_orthogonality\_dichotomy} (0 ax.), & Theorem~\ref{thm:single-qubit} (single qubit, all $k$), \\
+ & \texttt{theorem4\_single\_qubit\_all\_k\_closure}, & Theorem~\ref{thm:single-qutrit} (single qutrit, all $k$, \\
+ & \texttt{theorem5\_single\_qutrit\_all\_k\_closure}, & via~\cite{dSL25}), Theorem~\ref{thm:ctrl-closure} ($1$-control \\
+ & \texttt{theorem6\_ctrl\_clifford\_level}, & Clifford level \& $\cC_3$ involution closure) \\
+ & \texttt{theorem6\_ctrl\_C3\_involution\_closure} & \\
+\bottomrule
+\end{tabular}
+\caption{\textbf{Standalone Lean~4 (\texttt{v4.33.1}) formalization inventory.} All $5$ modules and the master audit \texttt{MainTheorems.lean} compile with zero warnings, zero custom axioms, zero \texttt{sorry}, and zero \texttt{native\_decide}.}
+\label{tab:lean}
+\end{table}
+
+% =============================================================================
+\section{Consequences and Remaining Open Questions}
+\label{sec:discussion}
+% =============================================================================
+
+Our resolution has direct consequences for Clifford-hierarchy property testing, enumeration algorithms, and cohomological classification:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Pauli-uniformity inverse theorems (\cite[\S6.1]{BBCvDH26}):} Because Conjecture~21 fails for every prime $p \ge 2$---and already on $3$ qubits at $k = 3$ with $V_{3q} \notin \cC_\infty(3)$---the single-derivative generator-closure route outlined in~\cite[\S6.1]{BBCvDH26} cannot establish $k \ge 5$ inverse theorems as stated. Notably, however, our minimal counterexamples violate $\cC_3$ on a constant fraction of Paulis ($24/63 \approx 38.1\%$ for $V_{3q}$; $96/255 \approx 37.6\%$ for $V_{4q}$), far below the $99\%$ density hypothesis available in Gowers-norm testing. This suggests a sharp revised problem: \emph{Dense-Subset Closure Conjecture}---if $V W_a V^\dagger \in \cC_k^{(p)}(n)$ on a subset $S \subset \F_p^{2n}$ of density $|S|/p^{2n} \ge 1 - \varepsilon_k$, must $V \in \cC_{k+1}^{(p)}(n)$?
+  \item \textbf{Recursive gate enumeration (\cite[Algorithm~1]{dS21}):} Step~2-d ($k$-closure verification) of de Silva's recursive enumeration algorithm cannot be omitted for any prime $p \ge 2$ at $n \ge p + 2, k \ge p + 1$ (or for qubits at any $n \ge 3, k \ge 3$), whereas it is provably redundant for all $n \le 2$ qubits at every $k \ge 1$, all single qutrits at every $k \ge 1$, and single ququints at $k = 3$.
+  \item \textbf{Semi-Clifford cocycles (\cite{Aft26,WZ26}):} Even though every $3$-rd level odd-prime gate is semi-Clifford~\cite{Aft26} and every $3$-rd level qubit gate on $n \le 6$ qubits is semi-Clifford~\cite{WZ26}, requiring all $2n$ basis values $A_V(e_i)$ of a flat $1$-cocycle to be semi-Clifford in $\cC_3$ does not constrain the full cocycle to remain inside $\cC_\infty$.
+  \item \textbf{Remaining odd-prime frontier ($3 \le k \le p$):} Two crisp open questions remain for odd primes $p \ge 3$: (i)~does single-qudit closure $(p, n=1, \forall k)$ hold for every odd prime $p \ge 5$ (extending Theorem~\ref{thm:single-qutrit}); and (ii)~what is the exact minimal threshold $(n, k)$ for qutrit refutation at $k = 3$ (specifically, does $(p = 3, n \ge 2, k = 3)$ admit a counterexample outside the rigid $1$-control and quadratic-unipotent classes ruled out by Proposition~\ref{prop:qutrit-barriers}, or does qutrit level-$3$ closure hold unconditionally)?
+\end{enumerate}
+
+{\raggedright
+\begin{thebibliography}{99}
+
+\bibitem{GC99}
+D.~Gottesman and I.~L. Chuang,
+``Demonstrating the viability of universal quantum computation using teleportation and single-qubit operations,''
+\emph{Nature} \textbf{402}, 390--393 (1999).
+
+\bibitem{ZCC08}
+B.~Zeng, X.~Chen, and I.~L. Chuang,
+``Semi-Clifford operations, structure of $\cC_k$ hierarchy, and gate complexity for fault-tolerant quantum computation,''
+\emph{Phys.\ Rev.\ A} \textbf{77}, 042313 (2008),
+\href{https://arxiv.org/abs/0712.2084}{arXiv:0712.2084}.
+
+\bibitem{BS10}
+S.~Beigi and P.~W. Shor,
+``$\cC_3$, semi-Clifford and generalized semi-Clifford operations,''
+\emph{Quantum Inf.\ Comput.} \textbf{10}, 41--59 (2010),
+\href{https://arxiv.org/abs/0810.5108}{arXiv:0810.5108}.
+
+\bibitem{CGK17}
+S.~X. Cui, D.~Gottesman, and A.~Krishna,
+``Diagonal gates in the Clifford hierarchy,''
+\emph{Phys.\ Rev.\ A} \textbf{95}, 012329 (2017),
+\href{https://arxiv.org/abs/1608.06596}{arXiv:1608.06596}.
+
+\bibitem{dS21}
+N.~de Silva,
+``Efficient quantum gate teleportation in higher dimensions,''
+\emph{Proc.\ R.\ Soc.\ A} \textbf{477}, 20200865 (2021),
+\href{https://arxiv.org/abs/2011.00127}{arXiv:2011.00127}.
+
+\bibitem{dSL25}
+N.~de Silva and O.~Lautsch,
+``The Clifford hierarchy for one qubit or qudit,''
+\href{https://arxiv.org/abs/2501.07939}{arXiv:2501.07939} (2025).
+
+\bibitem{HRT26}
+Z.~He, L.~Robitaille, and X.~Tan,
+``Characterization of permutation gates in the third level of the Clifford hierarchy,''
+in \emph{21st Conference on the Theory of Quantum Computation, Communication and Cryptography (TQC 2026)},
+LIPIcs \textbf{389}, 2:1--2:17 (2026),
+\href{https://arxiv.org/abs/2510.04993}{arXiv:2510.04993}.
+
+\bibitem{BBCvDH26}
+Z.~Bao, J.~Bri\"et, D.~Castro-Silva, P.~van Dordrecht, and J.~Helsen,
+``On Clifford hierarchy testing and near-extremizers of noncommutative uniformity norms,''
+\href{https://arxiv.org/abs/2605.26983}{arXiv:2605.26983} (2026).
+
+\bibitem{dSL26}
+N.~de Silva and O.~Lautsch,
+``The generalised semi-Clifford conjecture is false,''
+\href{https://arxiv.org/abs/2609.11903}{arXiv:2609.11903} (2026).
+
+\bibitem{MSD26}
+M.~Marcus, S.~Subramanian, and M.~Dall'Agnol,
+``The Generalized Semi-Clifford Conjecture Holds at Level 4,''
+\href{https://arxiv.org/abs/2609.38751}{arXiv:2609.38751} (2026).
+
+\bibitem{WZ26}
+R.~T. Wang and B.~Z. Zhang,
+``When is the Clifford hierarchy generalized semi-Clifford?,''
+\href{https://arxiv.org/abs/2610.06402}{arXiv:2610.06402} (2026).
+
+\bibitem{Aft26}
+J.~Aftab,
+``A Cohomological Characterization of the Clifford Hierarchy,''
+\href{https://arxiv.org/abs/2610.06699}{arXiv:2610.06699} (2026).
+
+\end{thebibliography}
+}
+
+\end{document}
