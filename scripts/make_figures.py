@@ -1323,7 +1323,7 @@ def make_fig3(traces, counts_2q) -> None:
     ax_sch.text(
         6.49,
         0.58,
-        r"Commuting powers $\Rightarrow$ $e^{(r)}(T) = (-1)^r T^{p-2}(1-T)^{r+1}\;\mathrm{mod}\;(T^p-1, \ell)$",
+        r"Commuting powers $\Rightarrow$ $e^{(r)}(T) = T^{p-2-r}(1-T)^{r+1}\;\mathrm{mod}\;(T^p-1, \ell)$",
         ha="center",
         va="center",
         fontsize=7.15,

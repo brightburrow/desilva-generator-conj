@@ -96,7 +96,7 @@ $$\bigl(\underbrace{I_2,\;\dots,\;I_2}_{p-2},\; M,\; M^{-1}\bigr), \qquad\text{w
 Because $M^2 - M + I_2 = 0$, $M^3 = -I_2$ and $M^6 = I_2$: the exact order of $M$ is $q = 3$ (if $p = 2$) or $q = 6$ (if $p \ge 3$). In every case, $q$ admits a prime divisor $\ell \neq p$ (explicitly $\ell = 3$ for $p = 2$, and $\ell = 2$ for every odd prime $p \ge 3$).
 
 Because all $p$ qudit-0 blocks of $Q^{(1)}$ are powers of the single matrix $M$, they **pairwise commute**! Hence each subsequent commutator $\Delta_{X_{c_0} X_{c_1}}$ acts purely additively on the exponent vector $e^{(r)} \in (\mathbb{Z}/q\mathbb{Z})^p$ by the shift-difference operator $e^{(r+1)}_a = e^{(r)}_{a+1 \bmod p} - e^{(r)}_a$. Representing $e^{(r)}$ as a polynomial in $(\mathbb{Z}/q\mathbb{Z})[T]/(T^p - 1)$ with $e^{(0)}(T) = T^{p-2}(1 - T)$ gives:
-$$e^{(r)}(T) \;=\; (-1)^r T^{p-2} (1 - T)^{r+1} \pmod{T^p - 1,\; q}.$$
+$$e^{(r)}(T) \;=\; T^{p-2-r} (1 - T)^{r+1} \pmod{T^p - 1,\; q}.$$
 Reduce modulo the prime $\ell \neq p$. Since $T^p - 1 = (T - 1)(1 + T + \cdots + T^{p-1})$ and evaluating $1 + T + \cdots + T^{p-1}$ at $T = 1$ gives $p \not\equiv 0 \pmod{\ell}$, the polynomials $(1 - T)$ and $(1 + T + \cdots + T^{p-1})$ are **coprime in $\mathbb{F}_\ell[T]$**. Therefore $(1 - T)^{r+1}$ is never divisible by $1 + T + \cdots + T^{p-1}$ in $\mathbb{F}_\ell[T]$, so $e^{(r)}(T) \not\equiv 0 \pmod{T^p - 1,\; \ell}$ for **every** $r \ge 0$. Hence at least one block of $Q^{(r+1)}$ has nontrivial qudit-0 symplectic matrix $M^{e^{(r)}_a} \neq I_2$ for every $r \ge 0$, proving **$V_p \notin \mathcal{C}_\infty^{(p)}(p+2)$**. $\blacksquare$
 
 Tensoring with $I^{\otimes(n - p - 2)}$ immediately refutes Conjecture 21 for **every prime $p \ge 2$, every $n \ge p + 2$, and every $k \ge p + 1$**.

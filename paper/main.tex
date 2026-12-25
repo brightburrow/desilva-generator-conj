@@ -67,7 +67,7 @@ We resolve De Silva's Generator-Conjugation Conjecture (Conjecture~1 of de Silva
   \item \textbf{Sharp qubit thresholds and minimal counterexamples (Theorems~\ref{thm:qubit-min} and~\ref{thm:rational-jump}):} For qubits ($p = 2$), an explicit $3$-qubit unitary $V_{3q} \in U(8) \cap M_8(\tfrac{1}{4}\Z[\zeta_8])$ maps all $6$ single-qubit generators into $\cC_3(3)$ while $V_{3q} Y_0 V_{3q}^\dagger = \antidiag(A, A^\dagger)$ with $\ord(A) = 6$, proving $V_{3q} \notin \cC_\infty(3)$ ($24/63$ non-identity Paulis fail $\cC_3(3)$, maximum Pauli-uniformity deficit $L_3 = 7/64$). On $4$ qubits, the $3$-gate purely real orthogonal gate $V_{4q} = \ctrl_3(H_1)\,\allowbreak \CCX_{3,1\to 0}\,\allowbreak \ctrl_2(H_0)$ in $O(16) \cap M_{16}(\Z[1/\sqrt{2}])$ maps all $8$ generators into $\cC_3(4)$, violates $\cC_3(4)$ on $96/255$ Paulis, escapes $\cC_\infty(4)$, and admits $0/15$ common invariant Lagrangians (hence is not generalized semi-Clifford). Moreover, an infinite purely rational dihedral family $V^{(k)}$ in $O(2^{2+2^{k-1}}) \cap M(\Z[1/2])$ ($k \ge 3$) maps all generators into $\cC_k$ while exhibiting a minimal one-level jump $V^{(k)} \in \cC_{k+2} \setminus \cC_{k+1}$.
   \item \textbf{Complete qubit $(n, k)$ dichotomy and small-dimension closures (Theorems~\ref{thm:single-qubit}--\ref{thm:two-qubit}):} We prove positive closure for $(p=2, n=1, \forall k)$, $(p=3, n=1, \forall k)$, $(p=5, n=1, k=3)$, all $1$-control $\cC_3$ involutions, all $3$-qubit continuous-phase monomials at $k \in \{3, 4\}$, and---via exact Smith Normal Form Clifford rigidity and symbolic Pauli-basis Gr\"obner elimination---all two-qubit unitaries at \emph{every} level $(p=2, n=2, \forall k \ge 1)$. Consequently, for qubits Conjecture~21 holds \emph{if and only if} $n \le 2$ or $k \le 2$, with exact refutation threshold $n_{\min}(2, k) = 3$ for every $k \ge 3$. Finally, Proposition~\ref{prop:qutrit-barriers} establishes the exact $B_0^9 = I$ cyclic-progression obstruction and quadratic-unipotent barriers governing the remaining odd-prime boundary $3 \le k \le p$.
 \end{enumerate}
-\emph{Formalization scope:} All $38$ core theorems covering $V_{3q}$, $V_{4q}$ (over arbitrary injective $*$-ring extensions including $\C$), the universal all-prime symplectic escape of $V_p$, the infinite $D_{2^k}$ witness, and the single-qubit, single-qutrit, and $1$-control closure theorems are machine-checked in standalone Lean~4 (\texttt{v4.33.1}, zero Mathlib, zero custom axioms, zero \texttt{sorry}, zero \texttt{native\_decide}). Theorem~\ref{thm:two-qubit}'s all-$k$ two-qubit SNF and Gr\"obner elimination, exhaustive $U(4)$ checks at $k=3,4$, $3$-qubit monomial SNF, and Proposition~\ref{prop:qutrit-barriers}'s qutrit barrier sweeps are independently certified in exact zero-float symbolic Python and C suites.
+\emph{Formalization scope:} All $45$ core theorems covering $V_{3q}$, $V_{4q}$ (over arbitrary injective $*$-ring extensions including $\C$), the universal all-prime symplectic escape of $V_p$, the infinite $D_{2^k}$ witness, and the single-qubit, single-qutrit, and $1$-control closure theorems are machine-checked in standalone Lean~4 (\texttt{v4.33.1}, zero Mathlib, zero custom axioms, zero \texttt{sorry}, zero \texttt{native\_decide}). Theorem~\ref{thm:two-qubit}'s all-$k$ two-qubit SNF and Gr\"obner elimination, exhaustive $U(4)$ checks at $k=3,4$, $3$-qubit monomial SNF, and Proposition~\ref{prop:qutrit-barriers}'s qutrit barrier sweeps are independently certified in exact symbolic (integer SNF, SymPy Gr\"obner, finite-field, cyclotomic) and high-precision Python and C suites.
 \end{abstract}
 
 % =============================================================================
@@ -154,7 +154,7 @@ For every integer $k \ge 3$, let $m := 2^{k-1}$ and $n_k := m + 2 = 2 + 2^{k-1}$
   V^{(k)} := \ctrl_0(B_k)\,\ctrl_1(A_k) = \diag\bigl(I_{2^m},\; A_k,\; B_k,\; \Cyc_m\bigr) \in O(2^{n_k}) \cap M_{2^{n_k}}\!\bigl(\Z[\tfrac{1}{2}]\bigr).
   \label{eq:Vk-def}
 \end{equation}
-Then $V^{(k)}$ is a purely rational orthogonal matrix with $\langle A_k, B_k \rangle \cong D_{2^k}$ such that all $2n_k$ single-qubit generator conjugates lie in $\cC_k(n_k)$, yet $V^{(k)} \notin \cC_{k+1}(n_k)$ (witnessed by $X_1 Z_2$). At $k = 3$ ($n_3 = 6$), $V^{(3)} \in O(64) \cap M_{64}(\Z[\tfrac{1}{4}]) \cap (\cC_5(6) \setminus \cC_4(6))$ exhibits a minimal one-level jump, and $m = 4$ target qubits is sharp for dihedral $D_8$ symplectic realizations.
+Then $V^{(k)}$ is a purely rational orthogonal matrix with $\langle A_k, B_k \rangle \cong D_{2^k}$ such that all $2n_k$ single-qubit generator conjugates lie in $\cC_k(n_k)$, yet $V^{(k)} \in \cC_{k+2}(n_k) \setminus \cC_{k+1}(n_k)$ (failure of $\cC_{k+1}$ witnessed by $X_1 Z_2$). In particular, at $k = 3$ ($n_3 = 6$), $V^{(3)} \in O(64) \cap M_{64}(\Z[\tfrac{1}{4}]) \cap (\cC_5(6) \setminus \cC_4(6))$ exhibits a minimal one-level jump, and $m = 4$ target qubits is sharp for dihedral $D_8$ symplectic realizations.
 \end{theorem}
 
 On the positive side, we establish exact closure theorems for single qubits, single qutrits, single ququints at $k=3$, $1$-control involutions, and---most notably---all two-qubit unitaries across \emph{every} level $k \ge 1$, yielding the complete qubit dichotomy.
@@ -179,7 +179,7 @@ All $p \ge 2$ & $n \ge p+2$ & All $k \ge p+1$ & \textbf{FALSE} ($\notin \cC_\inf
 Odd $p \ge 3$ & $n \ge 2$ & $3 \le k \le p$ & Open frontier & Prop.~\ref{prop:qutrit-barriers} ($B_0^9 = I$ \& unipotent barriers) \\
 \bottomrule
 \end{tabular}
-\caption{\textbf{Complete phase diagram of De Silva's Generator-Conjugation Conjecture across $(p, n, k)$.} For qubits ($p=2$), every $(n, k) \in \N^2$ is completely resolved.}
+\caption{\textbf{Phase diagram of De Silva's Generator-Conjugation Conjecture across $(p, n, k)$ (complete for qubits $p = 2$).} Every qubit pair $(n, k) \in \N^2$ is resolved; only the odd-prime sliver $3 \le k \le p$ ($n \ge 2$) remains open.}
 \label{tab:phase-diagram}
 \end{table}
 
@@ -261,9 +261,9 @@ Every block $D^{(1)}_a$ ($a \in \F_p$) is therefore a \emph{tensor product of si
 \end{equation}
 Since $M^2 - M + I_2 = 0$, we have $M^3 = -I_2$ and $M^6 = I_2$: the exact order of $M$ in $\SL(2, \F_p)$ is $q = 3$ for $p = 2$ and $q = 6$ for every odd prime $p \ge 3$. In every case, $q$ admits a prime divisor $\ell \neq p$: explicitly $\ell = 3$ for $p = 2$, and $\ell = 2$ for every odd prime $p \ge 3$.
 
-Because all $p$ qudit-$0$ blocks of $Q^{(1)}$ are powers of the single matrix $M$, they pairwise commute. Inductively, for every $r \ge 0$, the qudit-$0$ symplectic blocks of $Q^{(r+1)}$ are $M^{e^{(r)}_a}$ where the exponent vector $e^{(r)} \in (\Z/q\Z)^p$ evolves by the linear cyclic difference $e^{(r+1)}_a = e^{(r)}_{a+1 \bmod p} - e^{(r)}_a$ from $e^{(0)} = (0,\dots,0, 1, -1)$. Identifying $e^{(r)}$ with a polynomial in $(\Z/q\Z)[T]/(T^p - 1)$ gives
+Because all $p$ qudit-$0$ blocks of $Q^{(1)}$ are powers of the single matrix $M$, they pairwise commute. Inductively, for every $r \ge 0$, the qudit-$0$ symplectic blocks of $Q^{(r+1)}$ are $M^{e^{(r)}_a}$ where the exponent vector $e^{(r)} \in (\Z/q\Z)^p$ evolves by the linear cyclic difference $e^{(r+1)}_a = e^{(r)}_{a+1 \bmod p} - e^{(r)}_a$ from $e^{(0)} = (0,\dots,0, 1, -1)$. Identifying $e^{(r)}$ with $e^{(r)}(T) = \sum_{a=0}^{p-1} e^{(r)}_a T^a$ in $(\Z/q\Z)[T]/(T^p - 1)$ gives $e^{(r+1)}(T) = T^{-1}(1 - T)\,e^{(r)}(T)$ and hence
 \begin{equation}
-  e^{(r)}(T) = (-1)^r T^{p-2} (1 - T)^{r+1} \pmod{T^p - 1,\; q}.
+  e^{(r)}(T) = T^{p-2-r} (1 - T)^{r+1} \pmod{T^p - 1,\; q}.
 \end{equation}
 Reduce modulo $\ell \neq p$. Over $\F_\ell[T]$, $T^p - 1 = (T - 1)\Phi_p(T)$ where $\Phi_p(T) := 1 + T + \cdots + T^{p-1}$. Evaluating $\Phi_p(1) = p \not\equiv 0 \pmod{\ell}$ shows $\gcd(1 - T, \Phi_p(T)) = 1$ in $\F_\ell[T]$ (equivalently, the linear operator $(\mathcal{B} v)_a := \sum_{j=0}^{p-1} j\, v_{a+j \bmod p}$ satisfies $\mathcal{B}(\Delta v)_a = p\, v_a - \sum_b v_b$, giving a constructive B\'ezout inversion on zero-sum vectors). Therefore $\Phi_p(T) \nmid (1 - T)^{r+1}$ in $\F_\ell[T]$, so $e^{(r)}(T) \not\equiv 0 \pmod{T^p - 1,\; \ell}$ for every $r \ge 0$. Hence at least one block of $Q^{(r+1)}$ has $M^{e^{(r)}_a} \not\equiv I_2 \pmod{p}$ for every $r \ge 0$, proving $V_p \notin \cC_\infty^{(p)}(p+2)$.
 \end{proof}
@@ -338,7 +338,12 @@ repeated conjugation of $X_0$ yields the exact $2$-cycle
   \qquad
   R_2 X_0 R_2^\dagger = R_1,
 \end{equation}
-with $R_1, R_2 \notin \cC_1(3)$ (even modulo arbitrary $U(1)$ phases, since both have two nonzero entries in row~$0$). If $R_0 \in \cC_m(3)$ for some finite $m \ge 1$, alternating conjugations by $X_0$ would drive the orbit into $\cC_1(3)$, contradicting $R_1, R_2 \notin \cC_1(3)$. Hence $R_0 \notin \cC_\infty(3)$ and $V_{3q} \notin \cC_\infty(3)$. Evaluating the exact level-$3$ Pauli-uniformity deficit $L_3(U) := \frac{1}{4n^2}\sum_{g_1, g_2} L_1(\Ad_{g_1}\Ad_{g_2}(U))$ (Figure~\ref{fig:counterexamples}b) gives $L_3 = 0$ on all $6$ generators and $33$ further Paulis ($1\,\cC_1, 6\,\cC_2, 26\,\cC_3$), while $24/63$ Paulis fail ($8$ with $L_3 = 1/12$, $16$ including $Y_0$ with $L_3 = 7/64$).
+with $R_1, R_2 \notin \cC_1(3)$ (even modulo arbitrary $U(1)$ phases, since both have two nonzero entries in row~$0$). If $R_0 \in \cC_m(3)$ for some finite $m \ge 1$, alternating conjugations by $X_0$ would drive the orbit into $\cC_1(3)$, contradicting $R_1, R_2 \notin \cC_1(3)$. Hence $R_0 \notin \cC_\infty(3)$ and $V_{3q} \notin \cC_\infty(3)$. Letting $\mathcal{G} = \{X_j, Z_j\}_{j=0}^{n-1}$ be the $2n$ single-qubit Pauli generators, $\Ad_A(B) := A B A^\dagger$, and $L_1(M) := 1 - \sum_{P \in \cP_n/\{\pm 1, \pm i\}} |\tfrac{1}{2^n}\Tr(P^\dagger M)|^4$ (which vanishes iff $M \in U(1)\cdot \cP_n$), the level-$3$ Pauli-uniformity deficit
+\begin{equation}
+  L_3(U) := \frac{1}{4n^2}\sum_{g_1, g_2 \in \mathcal{G}} L_1\bigl(\Ad_{\Ad_U(g_1)}(g_2)\bigr)
+  \label{eq:L3-def}
+\end{equation}
+vanishes iff $U \in \cC_3(n)$ (because $\cC_2(n)$ is a group). Evaluating~\eqref{eq:L3-def} on $V_{3q} P V_{3q}^\dagger$ (Figure~\ref{fig:counterexamples}b) gives $L_3 = 0$ on all $6$ generators and $33$ further Paulis ($1\,\cC_1, 6\,\cC_2, 26\,\cC_3$), while $24/63$ Paulis fail ($8$ with $L_3 = 1/12$, $16$ including $Y_0$ with $L_3 = 7/64$).
 
 \textbf{Part 2 ($V_{4q}$).} Label the $4$ qubits as $(q_3, q_2, q_1, q_0)$ (two controls $q_3, q_2$ and two targets $q_1, q_0$). The $3$-gate circuit $V_{4q} = \ctrl_3(H_1)\,\CCX_{3,1\to 0}\,\ctrl_2(H_0)$ evaluates on the four control sectors $(q_3, q_2) \in \{00, 01, 10, 11\}$ to $\diag(I_4, A, B, C)$, where
 \begin{equation}
@@ -407,12 +412,39 @@ Define $Q^{(0)} := V^{(k)} (X_1 Z_2) (V^{(k)})^T$ and $Q^{(r)} := Q^{(r-1)} X_0 
 \end{equation}
 (corresponding to $Y^{\otimes m}$; formally certified for all $k \ge 3$ in \texttt{AllPrimeEscape.lean} via \texttt{theorem3\_\allowbreak d2k\_\allowbreak bounded\_\allowbreak jump\_\allowbreak witness}). Hence $Q^{(k-1)} \notin \cC_1(n_k)$, so $Q^{(0)} \notin \cC_k(n_k)$ and $V^{(k)} \notin \cC_{k+1}(n_k)$.
 
-\emph{Sharpness of $m = 4$ at $k = 3$ and level $\cC_5$:}
+\emph{Upper bound $V^{(k)} \in \cC_{k+2}(n_k)$ for all $k \ge 3$:}
+Since $V^{(k)}$ commutes with $Z_0, Z_1$ and $\cC_{k+1}(n_k)$ is closed under multiplication by $\cC_1(n_k)$, it suffices to show $V^{(k)}(X_0^{a_0} X_1^{a_1} P_{\mathrm{tgt}})(V^{(k)})^T \in \cC_{k+1}(n_k)$ for every $(a_0, a_1) \in \F_2^2$ and every Hermitian Pauli $P_{\mathrm{tgt}} \in \cP_m$. Note that $A_k^T = A_k$, $B_k^T = B_k$, and $A_k^2 = B_k^2 = I$.
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt]
+  \item For $(a_0, a_1) = (0, 0)$, $V^{(k)} P_{\mathrm{tgt}} (V^{(k)})^T$ is a $2$-control multiplexed Hermitian Pauli in $\cC_3(n_k) \subseteq \cC_{k+1}(n_k)$.
+  \item For $(a_0, a_1) = (1, 0)$, direct block multiplication gives
+  \[
+    (X_0 \otimes B_k)^{-1} V^{(k)}(X_0 P_{\mathrm{tgt}})(V^{(k)})^T
+    = \diag\bigl(P_{\mathrm{tgt}},\, A_k P_{\mathrm{tgt}} A_k,\, B_k P_{\mathrm{tgt}} B_k,\, U_k P_{\mathrm{tgt}} U_k^T\bigr) \in \cC_3(n_k),
+  \]
+  so $V^{(k)}(X_0 P_{\mathrm{tgt}})(V^{(k)})^T \in \cC_3(n_k) \subseteq \cC_{k+1}(n_k)$.
+  \item For $(a_0, a_1) = (0, 1)$, $M := V^{(k)}(X_1 P_{\mathrm{tgt}})(V^{(k)})^T$ is block-diagonal in $c_0$ with $M = |0\rangle\langle 0| \otimes M_0 + |1\rangle\langle 1| \otimes ((I_1 \otimes B_k) M_0 (I_1 \otimes B_k))$, where $M_0 := (X_1 \otimes A_k)\diag(P_{\mathrm{tgt}}, A_k P_{\mathrm{tgt}} A_k) \in \cC_2(m+1)$ satisfies $M_0^\dagger = M_0$ and $M_0^2 = I$. Factoring $M = (I_0 \otimes M_0)\ctrl_0(W)$ with $W := M_0 (I_1 \otimes B_k) M_0 (I_1 \otimes B_k) \in \cC_2(m+1)$, we obtain $W = \diag(W_0, W_1)$ where
+  \[
+    W_0 = P_{\mathrm{tgt}} U_k^{-2} (B_k P_{\mathrm{tgt}} B_k),
+    \qquad
+    W_1 = (A_k P_{\mathrm{tgt}} A_k) U_k^{-1} P_{\mathrm{tgt}} U_k^{-1}.
+  \]
+  Because $P_{\mathrm{tgt}}$ appears twice in each block and $A_k, B_k \in O(2^m)$, both $W_0$ and $W_1$ are real orthogonal Cliffords with symplectic matrix $\mathsf{U}_k^{-2}$. Since $U_k^{2^{k-1}} = I$, both $W_0^{2^{k-2}}$ and $W_1^{2^{k-2}}$ lie in $O(2^m) \cap \cP_m$, so $W^{2^{k-1}} = \diag(\pm I_m, \pm I_m) \in \{\pm I, \pm Z_1\} \subset \cP_{m+1}$ strictly. Applying Theorem~\ref{thm:ctrl-closure}(1) with $r = k - 1$ gives $\ctrl_0(W) \in \cC_{k+1}(n_k)$, whence $M \in \cC_{k+1}(n_k)$.
+  \item For $(a_0, a_1) = (1, 1)$, $N := V^{(k)}(X_0 X_1 P_{\mathrm{tgt}})(V^{(k)})^T = (X_0 \otimes N_0)\ctrl_0(Y)$ where $N_0 := (X_1 \otimes U_k)\,\allowbreak\diag(P_{\mathrm{tgt}}, A_k P_{\mathrm{tgt}} A_k) \in \cC_2(m+1)$ and $Y := (N_0^\dagger)^2 = (N_0^2)^\dagger \in \cC_2(m+1)$ is block-diagonal with blocks
+  \[
+    Y_0 = \bigl((B_k P_{\mathrm{tgt}} B_k) U_k^2 P_{\mathrm{tgt}}\bigr)^T,
+    \qquad
+    Y_1 = \bigl(U_k P_{\mathrm{tgt}} U_k (A_k P_{\mathrm{tgt}} A_k)\bigr)^T.
+  \]
+  Again both blocks lie in $O(2^m) \cap \cC_2(m)$ with symplectic matrix $\mathsf{U}_k^{-2}$, so $Y^{2^{k-1}} \in \{\pm I, \pm Z_1\} \subset \cP_{m+1}$ strictly. Theorem~\ref{thm:ctrl-closure}(1) gives $\ctrl_0(Y) \in \cC_{k+1}(n_k)$, whence $N \in \cC_{k+1}(n_k)$.
+\end{itemize}
+Therefore $V^{(k)} \in \cC_{k+2}(n_k) \setminus \cC_{k+1}(n_k)$ for every $k \ge 3$.
+
+\emph{Sharpness of $m = 4$ at $k = 3$ and exact $\Z[1/4]$ check:}
 Setting $N := U_3 + I$ over $\F_2^{2m}$ ($N^4 = 0$), requiring $(I + A_3) N^3 \neq 0$ forces $\dim_{\F_2} \mathrm{im}(N^3) \ge 2$ (a $1$-dimensional $\F_2$-subspace would be fixed pointwise by the involution $A_3$), hence $2m \ge 4 \cdot 2 = 8 \implies m \ge 4$. Moreover, whenever the Pauli offset $(W + I)p' = 0$ vanishes, the potential relative $i$-phase obstruction ($\CS \in \cC_3 \setminus \cC_2$) cancels identically by symplectic invariance: for $q := p_0 + p_1$ with $W q = q$,
 \begin{equation}
   [p_1, W p_1] - [p_0, W p_0] = [p_0 + W p_0, q] = [p_0, q] + [W p_0, W q] = 0 \pmod{2}
 \end{equation}
-(certified in \texttt{AllPrimeEscape.lean} as \texttt{symp\_\allowbreak phase\_\allowbreak cancellation}). Finally, for $k = 3$ ($n_3 = 6$), $V^{(3)} \in O(64) \cap M_{64}(\Z[1/4])$ satisfies $V^{(3)} \in \cC_5(6) \setminus \cC_4(6)$ (verified in Suite~2 of \texttt{verify\_\allowbreak closure\_\allowbreak lemmas.py}).
+(certified in \texttt{AllPrimeEscape.lean} as \texttt{symp\_\allowbreak phase\_\allowbreak cancellation}). At $k = 3$ ($n_3 = 6$), Suite~2 of \texttt{verify\_\allowbreak closure\_\allowbreak lemmas.py} independently verifies in exact zero-float $\Z[1/4]$ arithmetic that $V^{(3)} \in O(64)$ maps all $12$ generators into $\cC_3(6)$ while $Q = V^{(3)}(X_1 Z_2)(V^{(3)})^T \notin \cC_3(6)$ and $Q X_0 Q^T \in \cC_3(6) \setminus \cC_2(6)$.
 \end{proof}
 
 % =============================================================================
@@ -455,7 +487,7 @@ Hence $V P V^\dagger \in \cC_k(1)$ for all $P \in \cP_1$, i.e., $V \in \cC_{k+1}
 \label{thm:ctrl-closure}
 \leavevmode
 \begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
-  \item \emph{$1$-Control Clifford Level Lemma:} Let $W \in \cC_2(m)$ be a Clifford whose symplectic image $\mathsf{W} \in \Sp(2m, \F_2)$ has order dividing $2^r$ ($r \ge 0$). Then $\ctrl_0(W) \in \cC_{r+2}(m+1)$.
+  \item \emph{$1$-Control Clifford Level Lemma:} Let $W \in \cC_2(m)$ be a Clifford satisfying $W^{2^r} \in \cP_m$ strictly (phases in $\{\pm 1, \pm i\}$) for some $r \ge 0$. Then $\ctrl_0(W) \in \cC_{r+2}(m+1)$.
   \item \emph{$1$-Control $\cC_3$ Involution Closure:} For every $m \ge 1$ and every involution $W \in \cC_3(m)$ ($W^2 = I$), the controlled gate $V := \ctrl_0(W)$ automatically lies in $\cC_4(m+1)$.
 \end{enumerate}
 \end{theorem}
@@ -609,7 +641,7 @@ Theorem~\ref{thm:all-prime} refutes Conjecture~21 for every prime $p \ge 2$ star
 \leavevmode
 \begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
   \item \emph{Polynomial-degree origin of $k = p + 1$:} For $V_p = \ctrl_{c_0}(B)\,\allowbreak\ctrl_{c_1}(A)$, the wraparound indicator $\mathbf{1}_{a = p-1} \in \F_p[a]$ has exact degree $p - 1$; pairing it with the quadratic diagonal $B^{-p}$ yields exact Cui--Gottesman--Krishna degree $(p - 1) + 2 = p + 1$ on $V_p X_{c_0} V_p^\dagger$ and $V_p X_{c_1} V_p^\dagger$, and symplectic degree $p$ (hence $\cC_{p+1}^{(p)}$) on $V_p Z_0 V_p^\dagger$.
-  \item \emph{$2$-control order-$3$ unipotent barrier at $(p = 3, k = 3)$:} Eliminating $B^{-3}$ requires $A^3 = B^3 = I$ ($\mathsf{A} = I + N_A$ and $\mathsf{B} = I + N_B$ in $\Sp(2m, \F_3)$ with $N_A^3 = N_B^3 = 0$), $\deg(\mathsf{B}^a \mathsf{A}^b) \le 2$ ($N_B^2 N_A = N_B N_A^2 = 0$), and $[\mathsf{B}, [\mathsf{B}, \mathsf{A}]] = I$. By odd-Jordan-block multiplicity in $\Sp(4, \F_3)$, every order-$3$ element satisfies $N^2 = 0$. Exhausting all $800$ nonzero quadratic unipotents in $\Sp(4, \F_3)$ ($m = 2, n = 4$ qutrits) yields $144$ non-commuting pairs ($108$ with $\ord(\mathsf{B}\mathsf{A}) = 9$ and $36$ Heisenberg with $\ord(\mathsf{B}\mathsf{A}) = 3$), yet all $144/144$ satisfy affine Pauli-difference and remain inside $\cC_4^{(3)}(4)$ (likewise $672$ sampled pairs in $\Sp(6, \F_3)$ yield $0$ counterexamples).
+  \item \emph{$2$-control order-$3$ unipotent barrier at $(p = 3, k = 3)$:} Eliminating $B^{-3}$ requires $A^3 = B^3 = I$ ($\mathsf{A} = I + N_A$ and $\mathsf{B} = I + N_B$ in $\Sp(2m, \F_3)$ with $N_A^3 = N_B^3 = 0$), $\deg(\mathsf{B}^a \mathsf{A}^b) \le 2$ ($N_B^2 N_A = N_B N_A^2 = 0$), and $[\mathsf{B}, [\mathsf{B}, \mathsf{A}]] = I$. By odd-Jordan-block multiplicity in $\Sp(4, \F_3)$, every order-$3$ element satisfies $N^2 = 0$. Exhausting all $800$ nonzero quadratic unipotents $N_B$ against the $4$ $\Sp(4, \F_3)$-conjugacy representatives of $N_A$ ($m = 2, n = 4$ qutrits; Suite~7B) yields $144$ non-commuting pairs, and all $144/144$ satisfy affine Pauli-difference and remain inside $\cC_4^{(3)}(4)$ (exploratory sampling of $672$ pairs in $\Sp(6, \F_3)$ recorded in \texttt{notes/closure\_\allowbreak theory.md} likewise found $0$ counterexamples).
   \item \emph{Exact $B_0^9 = I$ obstruction for $1$-control $V_{3q}$-analogs at $(p = 3, k = 3)$:} Consider any single-control qutrit gate $W = M C_R^\dagger$ with $M = \diag(D_0, C_1 D_1, C_2 D_2)$ ($D_a \in \cD_3^{(3)}(m)$, $C_1, C_2 \in \cC_2^{(3)}(m)$). Membership of $M(X_0 P_{\mathrm{tgt}})M^\dagger \in \cC_3^{(3)}(m+1)$ forces $D_a D_0^\dagger \in \cD_2^{(3)}(m)$, so $M = \diag(I, C'_1, C'_2)(I \otimes D_{\mathrm{common}})$. Writing $S_j := \mathsf{S}(C'_j)$ and $K_P := \mathsf{S}(D_{\mathrm{common}} P_{\mathrm{tgt}} D_{\mathrm{common}}^\dagger)$ ($K_P^3 = I$), the conjugate $M(X_0 P_{\mathrm{tgt}})M^\dagger = X_0\,\diag(B_0, B_1, B_2)$ (with $B_0 = S_1 K_P$, $B_1 = S_2 K_P S_1^{-1}$, $B_2 = K_P S_2^{-1}$) lies in $\cC_3^{(3)}(m+1)$ only if its $X_0$-commutator lies in $\cC_2^{(3)}(m+1)$, which forces the cyclic progression
   \begin{equation}
     B_1 B_0^{-1} = B_2 B_1^{-1} = B_0 B_2^{-1} =: R \qquad (R^3 = I).
@@ -624,7 +656,7 @@ Theorem~\ref{thm:all-prime} refutes Conjecture~21 for every prime $p \ge 2$ star
     S_2 = B_0^{-1} R K_P.
     \label{eq:B0-9}
   \end{equation}
-  Unlike $p = 2$ (where $S_2$ is absent), the two blocks $(S_1, S_2)$ are rigidly coupled across all generators: exhausting all $24^2 \times 3 = 1{,}728$ triples in $\SL(2, \F_3)$ ($n = 2$ qutrits) yields $0$ spanning non-closed solutions, and $1{,}500$ exact-parameterized trials in $\Sp(4, \F_3)$ ($n = 3$ qutrits) yield $0$ rank-$3$ non-closed solutions (maximum good-set rank~$2$, corroborating the hyperplane barrier $|S(V)| \le 26/80$ observed across $46{,}656$ exhaustive same-coset pairs and $50{,}000$ random trials at $n = 2$).
+  Unlike $p = 2$ (where $S_2$ is absent), the two blocks $(S_1, S_2)$ are rigidly coupled across all generators: exhausting all $24^2 \times 3 = 1{,}728$ triples in $\SL(2, \F_3)$ ($n = 2$ qutrits; Suite~7A) yields $0$ spanning non-closed solutions (and exploratory $\Sp(4, \F_3)$ sampling in \texttt{notes/closure\_\allowbreak theory.md} yields maximum good-set rank~$2$, corroborating the hyperplane barrier $|S(V)| \le 26/80$ observed across $46{,}656$ exhaustive same-coset pairs in \texttt{alg\_\allowbreak qutrit\_\allowbreak n2\_\allowbreak coset.c}).
 \end{enumerate}
 \end{proposition}
 
@@ -640,12 +672,12 @@ Part~(1) follows immediately from the degree counts in Section~\ref{sec:all-prim
 To ensure maximal rigor and eliminate floating-point artifacts, sign errors, or omitted phase cases, we organize machine verification into two explicitly distinguished tiers:
 
 \begin{enumerate}[leftmargin=1.6em,itemsep=3pt]
-  \item \textbf{Tier~A --- Standalone Lean~4 Kernel-Checked Proofs (\texttt{lean/}, $38$ Master Theorems):} All five library modules plus \texttt{MainTheorems.lean} compile under standalone Lean~4 (\texttt{v4.33.1}) with zero external dependencies (zero Mathlib), \textbf{zero custom axioms, zero \texttt{sorry}, zero \texttt{native\_decide}} (\texttt{Lean.ofReduceBool} / \texttt{Lean.trustCompiler}), and zero warnings (Table~\ref{tab:lean}). Every theorem is audited via \texttt{\#print axioms}: \texttt{bloch\_\allowbreak orthogonality\_\allowbreak dichotomy} depends on \emph{no axioms}, while the remaining $37$ theorems depend solely on standard Lean~4 core axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}). Crucially, the lifting theorems \texttt{inCH\_\allowbreak iff\_\allowbreak of\_\allowbreak starRingHom\_\allowbreak injective} and \texttt{inCInf\_\allowbreak iff\_\allowbreak of\_\allowbreak starRingHom\_\allowbreak injective} lift the cleared-denominator counterexamples $V_{3q}$ and $V_{4q}$ unconditionally from $\Z[\zeta_8][1/2]$ and $\Z[\sqrt{2}][1/2]$ to \emph{any} injective $*$-ring extension $S$---in particular to $\C$ with arbitrary continuous $U(1)$ Pauli phases.
-  \item \textbf{Tier~B --- Exact Zero-Float Symbolic Python and C Suites (\texttt{scripts/}):}\nopagebreak
+  \item \textbf{Tier~A --- Standalone Lean~4 Kernel-Checked Proofs (\texttt{lean/}, $45$ Master Theorems):} All five library modules plus \texttt{MainTheorems.lean} compile under standalone Lean~4 (\texttt{v4.33.1}) with zero external dependencies (zero Mathlib), \textbf{zero custom axioms, zero \texttt{sorry}, zero \texttt{native\_decide}} (\texttt{Lean.ofReduceBool} / \texttt{Lean.trustCompiler}), and zero warnings (Table~\ref{tab:lean}). All $45$ theorems are audited via \texttt{\#print axioms}: \texttt{bloch\_\allowbreak orthogonality\_\allowbreak dichotomy} depends on \emph{no axioms}, while the remaining $44$ theorems depend solely on standard Lean~4 core axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}). Crucially, the lifting theorems \texttt{inCH\_\allowbreak iff\_\allowbreak of\_\allowbreak starRingHom\_\allowbreak injective} and \texttt{inCInf\_\allowbreak iff\_\allowbreak of\_\allowbreak starRingHom\_\allowbreak injective} lift the cleared-denominator counterexamples $V_{3q}$ and $V_{4q}$ unconditionally from $\Z[\zeta_8][1/2]$ and $\Z[\sqrt{2}][1/2]$ to \emph{any} injective $*$-ring extension $S$---in particular to $\C$ with arbitrary continuous $U(1)$ Pauli phases.
+  \item \textbf{Tier~B --- Exact Symbolic and High-Precision Python/C Suites (\texttt{scripts/}):}\nopagebreak
   \begin{itemize}[leftmargin=1.4em,itemsep=1pt]
-    \item \texttt{scripts/verify\_\allowbreak closure\_\allowbreak lemmas.py} (Suites~1--7, executed under \texttt{python -W error}): certifies Theorem~\ref{thm:two-qubit}'s exact integer SNF rigidity (Lemma~\ref{lem:snf-rigidity}) and SymPy Pauli-basis Gr\"obner proofs across Cases~1--3; Theorem~\ref{thm:continuous-2q}'s $2{,}880$-class exhaustion; Theorem~\ref{thm:all-prime}'s dense unitary checks ($p=2, 3$) and symbolic finite-field and cyclotomic checks (all primes $p \le 23$); Theorem~\ref{thm:rational-jump}'s exact $\Z[1/4]$ verification of $V^{(3)} \in O(64) \cap (\cC_5 \setminus \cC_4)$; Theorem~\ref{thm:single-qutrit}'s $125$-element ququint exhaustion; and Proposition~\ref{prop:qutrit-barriers}'s $\Sp(4,\F_3)$ and $\SL(2,\F_3)$ barrier exhaustions.
-    \item \texttt{scripts/exact\_\allowbreak algebra\_\allowbreak hunt.py} (and compiled C engines \texttt{alg\_*.c}): certifies exhaustive $(3,1,3)/(3,1,4)$ qutrit closure, exhaustive $(2,2,3)/(2,2,4)$ $U(4)$ closure ($10{,}368$ and $81{,}024$ tuples), exact $3$-qubit monomial SNF closure across all $30$ cosets at $k = 3, 4$, exact $\Q(\sqrt{2})$ verification of $V_{4q}$, and the de Silva--Lautsch $5$-qubit audit.
-    \item \texttt{scripts/test\_\allowbreak gpu\_\allowbreak loss\_\allowbreak local.py}: verifies $V_{3q}$ in exact $\Q(\sqrt{2}, i)$ arithmetic alongside cancellation-free PyTorch Pauli-uniformity loss $L_k$, autograd versus central finite-difference gradients, and canonical gate calibration.
+    \item \texttt{scripts/verify\_\allowbreak closure\_\allowbreak lemmas.py} (Suites~1--7, executed under \texttt{python -W error}): certifies Theorem~\ref{thm:two-qubit}'s exact integer SNF rigidity (Lemma~\ref{lem:snf-rigidity}, using a \texttt{complex128} $\cC_2(2)$ generation front-end with an exact integer SNF core) and zero-float SymPy Pauli-basis Gr\"obner proofs across Cases~1--3; Theorem~\ref{thm:continuous-2q}'s $2{,}880$-class exhaustion; Theorem~\ref{thm:all-prime}'s dense \texttt{complex128} unitary checks ($p=2, 3$) and exact symbolic finite-field and cyclotomic checks (all primes $p \le 23$); Theorem~\ref{thm:rational-jump}'s exact zero-float $\Z[1/4]$ witness check for $V^{(3)}$; Theorem~\ref{thm:single-qutrit}'s $125$-element ququint exhaustion; and Proposition~\ref{prop:qutrit-barriers}'s exact $\F_3$ exhaustions on $\SL(2,\F_3)$ and $\Sp(4,\F_3)$.
+    \item \texttt{scripts/exact\_\allowbreak algebra\_\allowbreak hunt.py} (and compiled C engines \texttt{alg\_*.c}): certifies exhaustive $(3,1,3)/(3,1,4)$ qutrit closure, exhaustive $(2,2,3)/(2,2,4)$ $U(4)$ closure ($10{,}368$ and $81{,}024$ tuples), exact zero-float integer SNF $3$-qubit monomial closure across all $30$ cosets at $k = 3, 4$, exact zero-float $\Q(\sqrt{2})$ verification of $V_{4q}$, and the de Silva--Lautsch $5$-qubit audit.
+    \item \texttt{scripts/test\_\allowbreak gpu\_\allowbreak loss\_\allowbreak local.py}: verifies $V_{3q}$ in exact zero-float $\Q(\sqrt{2}, i)$ arithmetic alongside cancellation-free PyTorch Pauli-uniformity loss $L_k$, autograd versus central finite-difference gradients, and canonical gate calibration.
   \end{itemize}
 \end{enumerate}
 
@@ -655,7 +687,7 @@ To ensure maximal rigor and eliminate floating-point artifacts, sign errors, or 
 \setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}ll>{\raggedright\arraybackslash}p{5.4cm}@{}}
 \toprule
-Lean~4 Module & Key Certified Master Theorems ($38$ total) & Formalized Scope \\
+Lean~4 Module & Key Certified Master Theorems ($45$ total) & Formalized Scope \\
 \midrule
 \texttt{CoreClifford.lean} & \texttt{inC2\_dag}, \texttt{clifford\_invariance}, & Exact $n$-qubit hierarchy over $*$-rings, \\
  & \texttt{inCH\_iff\_of\_starRingHom\_injective}, & unconditional lift to any extension (incl.\ $\C$), \\

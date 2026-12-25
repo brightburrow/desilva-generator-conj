@@ -30,6 +30,7 @@ namespace MainTheorems
 
 #print axioms DeSilvaClifford.inC2_dag
 #print axioms DeSilvaClifford.clifford_invariance
+#print axioms DeSilvaClifford.inC2_of_generators
 #print axioms DeSilvaClifford.inC3_of_generators
 #print axioms DeSilvaClifford.inCH_iff_of_starRingHom_injective
 #print axioms DeSilvaClifford.inCInf_iff_of_starRingHom_injective
@@ -51,6 +52,8 @@ namespace MainTheorems
 #print axioms DeSilvaCounterexample3Q.v3q_int_unitary
 #print axioms DeSilvaCounterexample3Q.v3q_unitary
 #print axioms DeSilvaCounterexample3Q.v3q_generators_in_C3
+#print axioms DeSilvaCounterexample3Q.blkA_pow6
+#print axioms DeSilvaCounterexample3Q.v3q_conj_Y0_eq_R0
 #print axioms DeSilvaCounterexample3Q.v3q_Y0_not_in_C_inf
 #print axioms DeSilvaCounterexample3Q.v3q_not_in_C_inf
 #print axioms DeSilvaCounterexample3Q.v3q_refutes_over_any_extension
@@ -71,7 +74,11 @@ namespace MainTheorems
 
 #print axioms DeSilvaCounterexample4Q.v4q_int_orthogonal
 #print axioms DeSilvaCounterexample4Q.v4q_orthogonal
+#print axioms DeSilvaCounterexample4Q.v4q_unitary
+#print axioms DeSilvaCounterexample4Q.blkB_mul_blkA_eq_blkC
+#print axioms DeSilvaCounterexample4Q.blkC_pow6
 #print axioms DeSilvaCounterexample4Q.v4q_generators_in_C3
+#print axioms DeSilvaCounterexample4Q.v4q_conj_X2X3_eq_W0
 #print axioms DeSilvaCounterexample4Q.v4q_X2X3_not_in_C_inf
 #print axioms DeSilvaCounterexample4Q.v4q_not_in_C_inf
 #print axioms DeSilvaCounterexample4Q.v4q_refutes_over_any_extension

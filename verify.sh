@@ -39,7 +39,7 @@ if echo "${AXIOM_OUT}" | grep -E "sorryAx|ofReduceBool|Lean\.trustCompiler|error
   echo "FATAL: Forbidden axiom, warning, or Lean error detected in MainTheorems.lean!" >&2
   exit 1
 fi
-echo "  [OK] All 6 Lean 4 modules (38 master theorems) compiled cleanly with zero warnings, zero custom axioms, zero sorry, and zero native_decide."
+echo "  [OK] All 6 Lean 4 modules (45 master theorems) compiled cleanly with zero warnings, zero custom axioms, zero sorry, and zero native_decide."
 
 echo ""
 echo "[2/5] Running exact Q(sqrt(2), i) V_3q proof & PyTorch loss/gradient calibration suite..."

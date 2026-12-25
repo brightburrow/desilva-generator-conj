@@ -20,11 +20,12 @@ abstract: >-
   all-real orthogonal non-generalized-semi-Clifford 4-qubit gate V_4q in
   O(16) \ C_inf(4), a universal closed-form all-prime family V_p escaping
   C_inf^(p)(p + 2) from level k = p + 1, and a purely rational bounded-jump
-  family V^(k) in C_{k+2} \ C_{k+1}. All 38 core theorems are formalized in
+  family V^(k) in C_{k+2} \ C_{k+1}. All 45 core theorems are formalized in
   standalone Lean 4 (v4.33.1, zero Mathlib, zero custom axioms, zero sorry,
-  zero native_decide), complemented by exact zero-float symbolic Python and C
-  verification suites covering all-k two-qubit closure (Theorem 8) and qutrit
-  level-3 structural barriers (Proposition 9).
+  zero native_decide), complemented by exact symbolic (integer SNF, SymPy
+  Groebner, finite-field, cyclotomic) and high-precision Python/C verification
+  suites covering all-k two-qubit closure (Theorem 8) and qutrit level-3
+  structural barriers (Proposition 9).
 keywords:
   - Clifford hierarchy
   - quantum gate teleportation
