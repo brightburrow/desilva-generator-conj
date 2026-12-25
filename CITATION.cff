@@ -4,12 +4,21 @@ type: software
 title: "Refutation of De Silva's Generator-Conjugation Conjecture Across All Prime Dimensions and Complete Phase Diagram of Clifford-Hierarchy Closure"
 version: 1.0.0
 date-released: "2026-12-25"
+doi: "10.5281/zenodo.25625992"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25625992"
+    description: "Zenodo Concept DOI representing all versions"
+  - type: doi
+    value: "10.5281/zenodo.25625993"
+    description: "Zenodo Version DOI for v1.0.0"
 authors:
   - name: "BrightBurrow Labs"
     website: "https://brightburrowlabs.com"
     email: "research@brightburrowlabs.com"
 license: MIT
 url: "https://brightburrowlabs.com"
+repository-code: "https://github.com/brightburrow/desilva-generator-conj"
 abstract: >-
   We refute De Silva's Generator-Conjugation Conjecture (arXiv:2011.00127
   Conjecture 1; Bao et al. arXiv:2605.26983 Conjecture 21) across every prime

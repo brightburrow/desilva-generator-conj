@@ -4,6 +4,7 @@
 
 Complete refutation of **De Silva's Generator-Conjugation Conjecture** ([arXiv:2011.00127](https://arxiv.org/abs/2011.00127), Conjecture 1; rephrased as Conjecture 21 in Bao, Briët, Castro-Silva, van Dordrecht & Helsen, [arXiv:2605.26983](https://arxiv.org/abs/2605.26983), §6.1) across **every prime local dimension $`p \ge 2`$**, together with the **100% complete qubit $`(n, k)`$ dichotomy** (Conjecture 21 holds for qubits if and only if $`n \le 2`$ or $`k \le 2`$), standalone machine-checked **Lean 4 (`v4.33.1`)** proofs (zero Mathlib, **zero custom axioms, zero `sorry`, zero `native_decide`**), and exact symbolic (integer SNF, SymPy Gröbner, finite-field, cyclotomic) and high-precision Python/C verification suites.
 
+- **Archival Preprint (Zenodo Concept DOI — always latest version):** [doi:10.5281/zenodo.25625992](https://doi.org/10.5281/zenodo.25625992) (`v1.0.0`: [doi:10.5281/zenodo.25625993](https://doi.org/10.5281/zenodo.25625993))
 - **Manuscript:** [`paper/main.pdf`](paper/main.pdf) ([`paper/main.tex`](paper/main.tex), compiled with zero warnings)
 - **Lean 4 Kernel Proofs:** [`lean/`](lean/) (5 standalone modules + master axiom audit in [`lean/MainTheorems.lean`](lean/MainTheorems.lean), 45 certified master theorems)
 - **Exact Symbolic & Exhaustive Suites:** [`scripts/verify_closure_lemmas.py`](scripts/verify_closure_lemmas.py), [`scripts/exact_algebra_hunt.py`](scripts/exact_algebra_hunt.py), [`scripts/test_gpu_loss_local.py`](scripts/test_gpu_loss_local.py)
